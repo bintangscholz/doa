@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Doa Angkasa: 108 doa dari Al-Quran, hadits, dan doa harian dengan teks Arab dan terjemahan Indonesia, di bawah langit malam berbintang." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E" />
+<title>Doa Angkasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050816;
+    --bg2:#0a1030;
+    --panel:rgba(20,27,64,.55);
+    --panel-solid:#10173d;
+    --line:rgba(150,165,255,.20);
+    --line-soft:rgba(150,165,255,.12);
+    --text:#eef1ff;
+    --muted:#a9b3dd;
+    --faint:#7e89bb;
+    --gold:#f5c86b;
+    --gold-deep:#d99a2b;
+    --sky:#7dd3fc;
+    --violet:#a78bfa;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 85% -10%, rgba(88,80,200,.34), transparent 62%),
+      radial-gradient(900px 560px at -10% 22%, rgba(14,90,140,.30), transparent 60%),
+      radial-gradient(760px 520px at 55% 108%, rgba(120,60,170,.20), transparent 62%),
+      linear-gradient(180deg,#04061a 0%,var(--bg) 34%,#070b26 72%,#04061a 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .moon{
+    position:fixed;top:26px;right:5vw;width:64px;height:64px;border-radius:50%;
+    box-shadow:16px 6px 0 0 #f7d98a;
+    transform:rotate(-18deg);
+    filter:drop-shadow(0 0 18px rgba(245,200,107,.45));
+    z-index:0;pointer-events:none;opacity:.95;
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 18px 56px}
+
+  header{text-align:center;padding:8px 8px 22px}
+  .crest{font-size:15px;letter-spacing:.55em;color:var(--gold);margin:0 0 10px;text-indent:.55em}
+  h1{
+    margin:0;font-size:clamp(2rem,6vw,3.1rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;
+    background:linear-gradient(92deg,#ffffff 10%,#c9d4ff 55%,var(--gold) 105%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin:12px auto 0;max-width:560px;color:var(--muted);font-size:.98rem;line-height:1.65}
+  .sub strong{color:var(--gold);font-weight:700}
+
+  /* Kartu doa utama */
+  .card{
+    position:relative;overflow:hidden;
+    background:linear-gradient(165deg,rgba(38,48,110,.62),rgba(13,19,52,.72) 58%,rgba(24,20,66,.66));
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:clamp(24px,5vw,44px) clamp(20px,6vw,56px) clamp(22px,4vw,34px);
+    box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    text-align:center;
+  }
+  .card::before,.card::after{
+    content:"✦";position:absolute;color:rgba(245,200,107,.55);font-size:15px;pointer-events:none;
+  }
+  .card::before{top:16px;left:20px}
+  .card::after{top:16px;right:20px}
+  .meta{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(245,200,107,.4);
+    background:rgba(245,200,107,.09);border-radius:999px;padding:5px 12px;
+  }
+  .counter{font-size:.8rem;color:var(--faint);font-weight:600}
+  h2.judul{margin:0 auto 6px;font-size:clamp(1.3rem,4vw,1.75rem);font-weight:800;line-height:1.3;max-width:640px}
+  .arab{
+    font-family:"Amiri",serif;
+    font-size:clamp(1.85rem,6.2vw,2.9rem);
+    line-height:2.05;
+    margin:14px auto 4px;max-width:780px;
+    color:#fdf6e0;
+    text-shadow:0 0 26px rgba(245,200,107,.16);
+  }
+  .latin{margin:10px auto 0;max-width:680px;color:var(--sky);font-size:.98rem;line-height:1.75;font-style:italic}
+  .divider{display:flex;align-items:center;gap:14px;max-width:420px;margin:22px auto 18px;color:var(--gold);font-size:12px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .arti{margin:0 auto;max-width:680px;color:#d7ddfb;font-size:1.02rem;line-height:1.8}
+  .fade{animation:fadeIn .45s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+  button{font-family:inherit;cursor:pointer}
+  .btn{
+    min-height:46px;padding:11px 20px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);
+    font-size:.92rem;font-weight:700;display:inline-flex;align-items:center;gap:8px;
+    transition:background .18s ease,border-color .18s ease,transform .12s ease;
+  }
+  .btn:hover{background:rgba(255,255,255,.11);border-color:rgba(150,165,255,.45)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.chipbtn:focus-visible,.item:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .btn.primary{
+    background:linear-gradient(135deg,#ffd98a,var(--gold) 45%,var(--gold-deep));
+    border-color:rgba(255,217,138,.7);color:#3a2703;
+    box-shadow:0 10px 26px rgba(217,154,43,.35);
+  }
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn[aria-pressed="true"]{background:rgba(125,211,252,.16);border-color:rgba(125,211,252,.6);color:#cdeffd}
+  .btn .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .btn[aria-pressed="true"] .dot{background:var(--sky);box-shadow:0 0 10px var(--sky)}
+  .progress{height:3px;border-radius:99px;background:rgba(255,255,255,.08);margin:20px auto 0;max-width:420px;overflow:hidden;opacity:0;transition:opacity .25s ease}
+  .progress.on{opacity:1}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--violet));border-radius:99px}
+
+  /* Daftar doa */
+  .list-head{margin:44px 0 0;text-align:center}
+  .list-head h2{margin:0;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:800}
+  .list-head p{margin:8px auto 0;color:var(--muted);font-size:.94rem;line-height:1.6;max-width:520px}
+  .tools{
+    position:sticky;top:10px;z-index:5;margin:22px 0 8px;
+    background:rgba(8,12,38,.82);border:1px solid var(--line-soft);border-radius:18px;
+    padding:14px;backdrop-filter:blur(12px);
+    box-shadow:0 16px 36px rgba(0,0,0,.35);
+  }
+  .searchrow{display:flex;gap:10px}
+  .searchbox{position:relative;flex:1}
+  .searchbox svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint);pointer-events:none}
+  #q{
+    width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--text);
+    padding:12px 18px 12px 44px;font-size:1rem;font-family:inherit;
+  }
+  #q::placeholder{color:var(--faint)}
+  #clearBtn{display:none;flex:none}
+  #clearBtn.show{display:inline-flex}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chipbtn{
+    min-height:38px;padding:8px 15px;border-radius:999px;font-size:.85rem;font-weight:700;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .chipbtn:hover{color:var(--text);border-color:rgba(150,165,255,.45)}
+  .chipbtn.active{background:rgba(245,200,107,.16);border-color:rgba(245,200,107,.65);color:#ffe3a6}
+  .chipbtn .n{opacity:.65;font-weight:600;margin-left:5px;font-size:.78rem}
+  .resultinfo{margin:14px 4px 0;color:var(--faint);font-size:.86rem;font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .item{
+    text-align:left;width:100%;display:flex;flex-direction:column;gap:8px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:18px;color:var(--text);backdrop-filter:blur(8px);
+    transition:border-color .18s ease,background .18s ease,transform .12s ease;
+  }
+  .item:hover{border-color:rgba(150,165,255,.5);background:rgba(30,40,96,.6)}
+  .item:active{transform:scale(.985)}
+  .item.active{border-color:rgba(245,200,107,.75);background:rgba(70,56,20,.35);box-shadow:0 0 0 1px rgba(245,200,107,.35),0 12px 30px rgba(0,0,0,.35)}
+  .item .tag{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sky)}
+  .item.active .tag{color:var(--gold)}
+  .item h3{margin:0;font-size:1rem;font-weight:800;line-height:1.4}
+  .item p{
+    margin:0;color:var(--muted);font-size:.88rem;line-height:1.65;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .item .now{margin-top:auto;font-size:.78rem;font-weight:700;color:var(--gold);display:none}
+  .item.active .now{display:block}
+  mark{background:rgba(245,200,107,.35);color:#fff3d6;border-radius:3px;padding:0 1px}
+  .empty{
+    display:none;text-align:center;padding:44px 20px;border:1px dashed var(--line);
+    border-radius:var(--radius);color:var(--muted);line-height:1.7;margin-top:16px;
+  }
+  .empty.show{display:block}
+  .empty .big{font-size:1.05rem;font-weight:800;color:var(--text);margin:0 0 6px}
+  .empty p{margin:0}
+
+  footer{margin-top:52px;text-align:center;color:var(--faint);font-size:.84rem;line-height:1.8}
+  footer a{color:var(--sky);text-decoration:none;font-weight:600;padding:6px 2px;display:inline-block}
+  footer a:hover{text-decoration:underline}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:20;opacity:0;pointer-events:none;
+    background:#16205c;border:1px solid rgba(125,211,252,.55);color:#e6f6ff;
+    font-size:.9rem;font-weight:700;border-radius:999px;padding:12px 22px;
+    box-shadow:0 16px 40px rgba(0,0,0,.5);transition:opacity .25s ease,transform .25s ease;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){
+    .wrap{padding:24px 14px 48px}
+    .moon{width:44px;height:44px;top:16px;right:16px;box-shadow:11px 4px 0 0 #f7d98a}
+    .grid{grid-template-columns:1fr}
+    .btn{padding:11px 16px;font-size:.9rem}
+    .actions .btn.primary{flex:1 1 100%;justify-content:center}
+    .tools{top:6px;padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .fade{animation:none}
+    .btn,.item,.toast{transition:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <p class="crest" aria-hidden="true">✦ ☾ ✦</p>
+    <h1>Doa Angkasa</h1>
+    <p class="sub"><strong id="totalDoa">108 doa</strong> dari Al-Quran, hadits, dan doa harian, lengkap dengan teks Arab dan terjemahannya. Acak satu doa, baca pelan-pelan, atau cari yang sedang kamu butuhkan.</p>
+  </header>
+
+  <main>
+    <section class="card" id="card" aria-label="Doa yang sedang ditampilkan">
+      <div id="cardBody">
+        <div class="meta">
+          <span class="chip" id="chipKategori">Doa</span>
+          <span class="counter" id="counter"></span>
+        </div>
+        <h2 class="judul" id="judul"></h2>
+        <p class="arab" id="arab" dir="rtl" lang="ar"></p>
+        <p class="latin" id="latin" hidden></p>
+        <div class="divider" aria-hidden="true">✦</div>
+        <p class="arti" id="arti"></p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="acakBtn" type="button">✦ Acak Doa</button>
+        <button class="btn" id="salinBtn" type="button">Salin Doa</button>
+        <button class="btn" id="autoBtn" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="autoLabel">Auto ganti: Mati</span></button>
+        <button class="btn" id="prevBtn" type="button" aria-label="Doa sebelumnya">← Sebelumnya</button>
+        <button class="btn" id="nextBtn" type="button" aria-label="Doa berikutnya">Berikutnya →</button>
+      </div>
+      <div class="progress" id="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    </section>
+
+    <section aria-label="Daftar semua doa">
+      <div class="list-head">
+        <h2>Semua Doa</h2>
+        <p>Klik salah satu doa untuk menampilkannya di kartu besar di atas.</p>
+      </div>
+
+      <div class="tools">
+        <div class="searchrow">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input id="q" type="search" placeholder="Cari doa, misalnya: rizqi, tidur, ampunan" aria-label="Cari doa berdasarkan judul atau terjemahan" autocomplete="off" />
+          </div>
+          <button class="btn" id="clearBtn" type="button">Bersihkan</button>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Saring berdasarkan kategori"></div>
+      </div>
+
+      <p class="resultinfo" id="resultInfo" role="status"></p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty">
+        <p class="big">Doanya tidak ketemu di langit ini</p>
+        <p>Coba kata kunci lain, atau bersihkan pencarian untuk melihat semua doa lagi.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sumber doa: <a href="https://api.myquran.com/v2/doa/all" target="_blank" rel="noopener">API MyQuran</a><br />
+    Semoga setiap doa yang terbaca di sini dikabulkan. Aamiin.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var FALLBACK = [{"judul":"Doa Mohon Kebaikan Dunia dan Akhirat","doa":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","latin":"","artinya":"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.","source":"quran"},{"judul":"Doa Tabah Menghadapi Lawan","doa":"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ","latin":"","artinya":"Ya Tuhan, limpahkanlah kesabaran atas diri kami, kokohkanlah pendirian kami, serta tolonglah kami dalam mengalahkan orang-orang kafir.","source":"quran"},{"judul":"Doa Diberi Keteguhan Iman","doa":"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ","latin":"","artinya":"Ya Tuhan, janganlah Engkau jadikan hati kami condong kepada kesesatan sesudah Engkau berikan petunjuk kepada kami, dan karuniakanlah kepada kami rahmat dari sisiMu. Sungguh hanya Engkaulah Yang Maha Pemberi karunia.","source":"quran"},{"judul":"Doa Kekuatan Iman","doa":"رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ","latin":"","artinya":"Ya Allah, sungguh kami telah beriman, maka ampunilah segala dosa kami dan selamatkanlah kami dari siksa neraka.","source":"quran"},{"judul":"Doa Husnul Khatimah","doa":"رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِى لِلْإِيمَٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ • رَبَّنَا وَءَاتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ ٱلْقِيَٰمَةِ ۗ إِنَّكَ لَا تُخْلِفُ ٱلْمِيعَادَ","latin":"","artinya":"Ya Tuhan kami, sesungguhnya kami mendengar (seruan) yang menyeru kepada iman, (yaitu): \"Berimanlah kamu kepada Tuhanmu\", maka kamipun beriman. Ya Tuhan kami, ampunilah bagi kami dosa-dosa kami dan hapuskanlah dari kami kesalahan-kesalahan kami, dan wafatkanlah kami beserta orang-orang yang banyak berbakti. Ya Tuhan kami, berilah kami apa yang telah Engkau janjikan kepada kami dengan perantaraan rasul-rasul Engkau. Dan janganlah Engkau hinakan kami di hari kiamat. Sesungguhnya Engkau tidak menyalahi janji.","source":"quran"},{"judul":"Doa Penyesalan ( Istighfar Nabi Adam )","doa":"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","latin":"","artinya":"Wahai Tuhan kami, kami telah berlaku dzalim pada diri kami. Jika Engkau tidak mengampuni kami dan mengasihi kami, niscaya kami termasuk orang-orang yang rugi.","source":"quran"},{"judul":"Doa Mohon Perlindungan dari Api Neraka","doa":"رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظّٰلِمِيْنَ","latin":"","artinya":"Ya Tuhan, janganlah Engkau \r\ntempatkan kami bersama-sama dengan orangorang zhalim.","source":"quran"},{"judul":"Doa Mohon Keadilan","doa":"رَبَّنَا ٱفْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِٱلْحَقِّ وَأَنتَ خَيْرُ ٱلْفَٰتِحِينَ","latin":"","artinya":"Ya Allah, berilah keputusan antara kami dan kaum kami dengan haq (adil). Engkaulah Pemberi keputusan yang sebaik-baiknya.","source":"quran"},{"judul":"Doa Mohon Keselamatan","doa":"رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ ٱلظَّٰلِمِينَ • وَنَجِّنَا بِرَحْمَتِكَ مِنَ ٱلْقَوْمِ ٱلْكَٰفِرِينَ","latin":"","artinya":"Ya Tuhan, janganlah Engkau \r\njadikan kami sasaran fitnah bagi kaum yang \r\nzhalim, dan selamatkanlah kami dengan curahan \r\nrahmat-Mu dari tipu daya orang- orang yang \r\nkafir.","source":"quran"},{"judul":"Doa Mohon Perlindungan","doa":"رَبِّ إِنِّىٓ أَعُوذُ بِكَ أَنْ أَسْـَٔلَكَ مَا لَيْسَ لِى بِهِۦ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِى وَتَرْحَمْنِىٓ أَكُن مِّنَ ٱلْخَٰسِرِينَ","latin":"","artinya":"Ya Tuhanku, sesungguhnya aku berlindung kepada Engkau dan memohon kepada Engkau sesuatu yang aku tiada mengetahui (hakikat)nya. Dan sekiranya Engkau tidak memberi ampun kepadaku, dan (tidak) menaruh belas kasihan kepadaku, niscaya aku akan termasuk orang-orang yang merugi.","source":"quran"},{"judul":"Doa Permohonan Ampunan","doa":"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ","latin":"","artinya":"Wahai Tuhanku, ampunilah aku dan kedua orangtuaku serta orang-orang mukmin pada hari perhitungan amal di akhirat.","source":"quran"},{"judul":"Doa Mohon Tempat yang Baik","doa":"رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا","latin":"","artinya":"Ya Allah, masukkanlah aku dengan cara masuk yang benar, dan keluarkanlah aku dengan cara yang benar. Dan berikan padaku kekuasaan (pemimpin) sebagai penolong.","source":"quran"},{"judul":"Doa Mohon diberi Kemudahan","doa":"رَبَّنَآ اٰتِنَا مِنْ لَّدُنْكَ رَحْمَةً وَّهَيِّئْ لَنَا مِنْ اَمْرِنَا رَشَدًا","latin":"","artinya":"Ya Tuhan kami, berikanlah rahmat kepada kami dari sisi -Mu dan sempurnakanlah bagi kami petunjuk yang lurus dalam urusan kami ini.","source":"quran"},{"judul":"Doa Kelapangan Hati","doa":"رَبِّ اشْرَحْ لِيْ صَدْرِيْ ۙ • وَيَسِّرْ لِيْٓ اَمْرِيْ ۙ • وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِيْ ۙ • يَفْقَهُوْا قَوْلِيْ","latin":"","artinya":"Wahai Tuhanku, lapangkanlah dadaku, mudahkanlah untukku urusanku, dan lepaskanlah kekakuan dari lidahku, agar mereka mengerti perkataanku.","source":"quran"},{"judul":"Doa Mohon Jodoh dan Keturunan yang Baik","doa":"رَبِّ لَا تَذَرْنِيْ فَرْدًا وَ أَنْتَ خَيْرُ الْوَارِثِيْنَ • رَبِّ هَبْ لِيْ مِنْ لَّدُنْكَ ذُرِّيَّةً طَيِّبَةًۚ اِنَّكَ سَمِيْعُ الدُّعَاۤءِ","latin":"","artinya":"Ya Tuhanku, janganlah Engkau biarkan aku hidup seorang diri (tanpa keturunan) dan Engkaulah ahli waris yang terbaik • Ya Tuhanku, berilah aku keturunan yang baik dari sisi-Mu, sesungguhnya Engkau Maha Mendengar doa.","source":"quran"},{"judul":"Doa Terhindar dari Godaan Syaiton","doa":"رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ • وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ","latin":"","artinya":"Ya Tuhanku aku berlindung kepada Engkau dari bisikan-bisikan syaitan • Dan aku berlindung (pula) kepada Engkau ya Tuhanku, dari kedatangan mereka kepadaku","source":"quran"},{"judul":"Doa Mohon Perlindungan dari Azab Neraka Jahannam","doa":"رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ اِنَّ عَذَابَهَا كَانَ غَرَامًا","latin":"","artinya":"Ya Tuhan kami, jauhkanlah azab Jahanam dari kami, sungguh azab itu adalah kebinasaan yang kekal.","source":"quran"},{"judul":"Doa Mensyukuri Ni'mat","doa":"رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ","latin":"","artinya":"Ya Tuhanku berilah aku ilham untuk tetap mensyukuri nikmat-Mu yang telah Engkau anugerahkan kepadaku dan kepada dua orang ibu bapakku dan untuk mengerjakan amal saleh yang Engkau ridai; dan masukkanlah aku dengan rahmat-Mu ke dalam golongan hamba-hamba-Mu yang saleh.","source":"quran"},{"judul":"Doa Mohon Keluasan Rahmat","doa":"رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَّحْمَةً وَّعِلْمًا فَاغْفِرْ لِلَّذِيْنَ تَابُوْا وَاتَّبَعُوْا سَبِيْلَكَ وَقِهِمْ عَذَابَ الْجَحِيْمِ • رَبَّنَا وَاَدْخِلْهُمْ جَنّٰتِ عَدْنِ ِۨالَّتِيْ وَعَدْتَّهُمْ وَمَنْ صَلَحَ مِنْ اٰبَاۤىِٕهِمْ وَاَزْوَاجِهِمْ وَذُرِّيّٰتِهِمْ ۗاِنَّكَ اَنْتَ الْعَزِيْزُ الْحَكِيْمُۙ","latin":"","artinya":"Ya Tuhan kami, rahmat dan ilmu yang ada pada-Mu meliputi segala sesuatu, maka berilah ampunan kepada orang-orang yang bertobat dan mengikuti jalan (agama)-Mu dan peliharalah mereka dari azab neraka yang menyala-nyala. Ya Tuhan kami, masukkanlah mereka ke dalam surga ‘Adn yang telah Engkau janjikan kepada mereka, dan orang yang saleh di antara nenek moyang mereka, istri-istri, dan keturunan mereka. Sungguh, Engkaulah Yang Mahaperkasa, Mahabijaksana.","source":"quran"},{"judul":"Doa Selamat dari Kedengkian","doa":"رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌ رَّحِيمٌ","latin":"","artinya":"Ya Tuhan kami, ampunilah dosa-dosa kami dan dosadosa saudara-saudara kami yang telah mendahului kami dengan membawa iman, dan janganlah Engkau membiarkan kedengkian dalam hati kami terhadap orang-orang yang beriman. Ya Tuhan kami, sungguh Engkau Maha Penyantun lagi Maha Penyayang.","source":"quran"},{"judul":"Doa Bertawakkal Kepada Allah","doa":"رَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ ٱلْمَصِيرُ رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا۟ وَٱغْفِرْ لَنَا رَبَّنَآ ۖ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ","latin":"","artinya":"Ya Tuhan kami, hanya kepada Engkaulah kami bertawakal, hanya kepada Engkaulah kami bertaubat, dan hanya kepada Engkaulah kami kembali. Ya Tuhan kami, janganlah Engkau jadikan kami sasaran fitnah bagi orang-orang kafir. Ya Tuhan kami, ampunilah dosa-dosa kami. Sungguh hanya Engkau Yang Maha Perkasa lagi Maha Bijaksana.","source":"quran"},{"judul":"Doa Melihat Keajaiban Alam","doa":"رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ","latin":"","artinya":"Ya Tuhan kami, tiadalah Engkau menciptakan alam ni dengan sia-sia. Maha Suci Engkau, maka selamatkanlah kami dari siksa neraka.","source":"quran"},{"judul":"Doa Mohon Perlindungan dari Orang-orang Dzalim","doa":"رَبَّنَآ اَخْرِجْنَا مِنْ هٰذِهِ الْقَرْيَةِ الظَّالِمِ اَهْلُهَاۚ وَاجْعَلْ لَّنَا مِنْ لَّدُنْكَ وَلِيًّاۚ وَاجْعَلْ لَّنَا مِنْ لَّدُنْكَ نَصِيْرًا","latin":"","artinya":"Ya Tuhan kami, keluarkanlah kami dari negeri ini (Mekah) yang penduduknya zalim. Berilah kami pelindung dari sisi-Mu, dan berilah kami penolong dari sisi-Mu.","source":"quran"},{"judul":"Doa Mohon Rizqi","doa":"اللّٰهُمَّ رَبَّنَآ اَنْزِلْ عَلَيْنَا مَاۤىِٕدَةً مِّنَ السَّمَاۤءِ تَكُوْنُ لَنَا عِيْدًا لِّاَوَّلِنَا وَاٰخِرِنَا وَاٰيَةً مِّنْكَ وَارْزُقْنَا وَاَنْتَ خَيْرُ الرّٰزِقِيْنَ","latin":"","artinya":"Ya Allah Tuhan kami, turunkanlah kepada kami hidangan dari langit (yang hari turunnya) akan menjadi hari raya bagi kami, yaitu bagi orang-orang yang sekarang bersama kami maupun yang datang setelah kami, dan menjadi tanda bagi kekuasaan-Mu. Berilah kami rezeki. Engkaulah sebaik-baik pemberi rezeki.","source":"quran"},{"judul":"Doa Agar Diberi Kedudukan yang Mulia","doa":"رَبِّ أَنْزِلْنِي مُنْزَلًا مُبَارَكًا وَأَنْتَ خَيْرُ الْمُنْزِلِينَ","latin":"","artinya":"Ya Tuhanku, tempatkanlah aku pada tempat yang diberkati, dan Engkau adalah sebaik-baik Yang memberi tempat.","source":"quran"},{"judul":"Doa Agar Diberi Hikmah","doa":"رَبِّ هَبْ لِى حُكْمًا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ وَٱجْعَل لِّى لِسَانَ صِدْقٍ فِى ٱلْءَاخِرِينَ وَٱجْعَلْنِى مِن وَرَثَةِ جَنَّةِ ٱلنَّعِيمِ","latin":"","artinya":"Ya Tuhanku, berikanlah kepadaku hikmah dan pertemukanlah aku dengan orang-orang yang shalih, serta jadikanlah aku buah tutur yang baik bagi orang yang datang kemudian. Dan jadikanlah aku termasuk golongan orang-orang yang mewarisi sorga yang penuh nikmat.","source":"quran"},{"judul":"Doa Agar Diberi Bangunan Indah di Surga","doa":"رَبِّ ٱبْنِ لِى عِندَكَ بَيْتًا فِى ٱلْجَنَّةِ وَنَجِّنِى مِن فِرْعَوْنَ وَعَمَلِهِۦ وَنَجِّنِى مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ","latin":"","artinya":"Ya Tuhanku, bangunlah untukku sebuah rumah di sisi-Mu dalam sorga, dan selamatkanlah aku dari Fir'aun dan perbuatannya, serta selamatkanlah aku dari kaum yang zhalim.","source":"quran"},{"judul":"Doa Agar Terhindar dari orang-orang Zhalim","doa":"رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا تَبَارًۢا","latin":"","artinya":"Ya Tuhanku, ampunilah dosa- dosaku dan dosa kedua ibu-bapakku, serta dosa orang yang masuk ke rumahku dengan membawa iman, dan orang beriman laki-laki maupun perempuan. Dan janganlah Engkau tambahkan bagi orang-orang yang zalim itu selain kebinasaan.","source":"quran"},{"judul":"Doa Agar Terlepas dari Kesulitan / Istigfar \r\nNabi Yunus","doa":"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","latin":"","artinya":"Tidak ada tuhan selain Engkau, Maha Suci Engkau. Sungguh, aku termasuk orang-orang yang zalim.","source":"quran"},{"judul":"Doa Agar diberi Cahaya dan Ampunan","doa":"رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ","latin":"","artinya":"Ya Rabb kami, sempurnakanlah bagi kami cahaya kami dan ampunilah kami; Sesungguhnya Engkau Maha Kuasa atas segala sesuatu.","source":"quran"},{"judul":"Doa Mohon Ampunan Dosa","doa":"اَللَّهُمَّ اِغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي","latin":"","artinya":"Ya Allah, ampunilah kesalahan, \r\nkebodohan dan keterlaluanku dalam segala \r\nurusan, dan ampuni pula segala dosa yang \r\nEngkau lebih mengetahui daripada aku.","source":"hadits"},{"judul":"Doa Kebaikan Dunia Akhirat","doa":"اللَّهُمَّ أصْلِحْ لِي دِيْنِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي ، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي ، وَأَصْلِحْ لِي آخِرتِي الَّتي فِيهَا مَعَادِي ، وَاجْعَلِ الحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ ، وَاجْعَلِ المَوتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ","latin":"","artinya":"Ya Allah, perbaikilah urusan \r\nagamaku yang menjadi pegangan bagi setiap \r\nurusanku. Perbaikilah duniaku yang di situlah \r\nurusan kehidupanku. Perbaikilah akhiratku yang \r\nke sanalah aku akan kembali. Jadikanlah hidupku \r\nini sebagai tambahan kesempatan untuk \r\nmemperbanyak amal kebajikan, dan jadikanlah\r\nkematianku sebagai tempat peristirahatan dari \r\nsetiap kejahatan.","source":"hadits"},{"judul":"Doa Mohon Petunjuk Allah","doa":"اَللَّهُمَّ اِنِّى اَسْأَلُكَ رَحمَةً مِنْ عِنْدِكَ تُهْدِى بِهَا قلْبِى، وَتَجْمَعُ بِها شَمْلِى. وَتَرُدَّ بِهَا الْفِتْنَ عَنِّى وَتُصْلِحُ بِهَا دِيْنِى وَتَحْفَظُ بِها غَائِبِى وَتَرْفَعُ بِهَا شَاهِدِى وَتُزَكِّى بِهَا عَمَلِى.ضُ بِهَا وَجْهِى وَتُلْهِمُنِى بِهَا رُشْدِى وَتُبَيِّ وَتُعْصِمُنِى بِهَا مِنْ كُلِّ سُوْءٍ","latin":"","artinya":"Ya Allah, aku memohon kepada-\r\nMu curahan rahmat dari sisi-Mu, yang \r\ndengannya hatiku mendapat petunjuk, \r\nterkumpul segala yang bercerai-berai dan \r\nterhimpun segala yang terpisah-pisah, tertolak \r\nsegala fitnah atas diriku dan bertambah baik \r\nurusan agamaku, terpelihara segala sesuatu \r\nyang jauh dariku dan terangkat apa yang dekat \r\ndenganku, disucikan segala perbuatanku dan \r\ndicerahkan wajahku, diberi ilham menuju \r\npetunjuk dan terpelihara diriku dari segala \r\nsesuatu yang jelek.","source":"hadits"},{"judul":"Doa Mohon Curahan Rahmat dan Ampunan","doa":"اللَّهُمَّ إِنِّي ظَلَمتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أنْتَ، فَاغْفِرْ لي مَغْفِرَةً مِنْ عِنْدِكَ، وارْحَمْنِي، إنَّكَ أنْتَ الغَفُورُ الرَّحِيمُ","latin":"","artinya":"Ya Allah, aku telah banyak \r\nberbuat zhalim terhadap diriku sendiri, dan \r\ntidak ada yang dapat mengampuni dosa kecuali \r\nEngkau, maka curahkanlah ampunan dan belas \r\nkasih kepadaku dari sisi-Mu. Sungguh Engkau \r\nMaha Pengampun lagi Maha Penyayang.","source":"hadits"},{"judul":"Doa Sayyidul Istighfar","doa":"اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ","latin":"","artinya":"Ya Allah, Engkau adalah \r\nTuhanku, yang tiada Tuhan yang pantas \r\ndisembah melainkan Engkau.yang telah \r\nmenciptakan diriku. Aku adalah hamba-Mu, dan \r\naku berada dalam perintah dan perjanjian-Mu, \r\nyang dengan segala kemampuanku perintah-Mu \r\naku laksanakan. Aku berlindung kepada-Mu \r\ndari segala kejelekan yang aku perbuat terhadap-\r\nMu. Engkau telah mencurahkan nikmat-Mu \r\nkepadaku, sementara aku senantiasa berbuat \r\ndosa. Maka ampunilah dosa-dosaku. Sebab tidak \r\nada yang dapat mengampuni dosa kecuali \r\nEngkau.","source":"hadits"},{"judul":"Doa Kesehatan Lahir Batin","doa":"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ","latin":"","artinya":"Ya Allah, berilah kesehatan \r\npada badanku. Ya Allah, berilah kesehatan pada \r\npendengaranku. Ya Allah, berilah kesehatan \r\npada penglihatanku. Tidak ada Tuhan yang pantas disembah \r\nkecuali Engkau.","source":"hadits"},{"judul":"Doa Lailatul Qadar","doa":"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","latin":"","artinya":"Ya Allah, sesungguhnya Engkau Maha Pemaaf, dan Engkau suka memberi maaf, maka maafkan aku.","source":"hadits"},{"judul":"Doa Berlindung dari Keburukan","doa":"اَللَّهُمَّ اِنَّا نَسْأَلُكَ مِنْ كُلِّ خَيْرٍ مَا سَأَلَكَ مِنْه نَبِيُّكَ مُحَمَّدٌ، وَنعَوْذُبِكَ مِنْ كُلِّ شَرٍّ مَااسْتَعَاذَكَ مِنْه نَبِيُّكَ مُحَمَّدٌ .وَاَنْتَ الْمُسْتَعَانُ وَعَلَيْكَ الْبَلاَغ وَلاَحَوْلَ ولَا قَوَّة اِلا بِاللهِ","latin":"","artinya":"Ya Allah, aku memohon \r\nkepada-Mu segala kebajikan sebagaimana yang \r\ndimohon oleh nabi-Mu Muhamad. Dan aku \r\nberlindung kepada-Mu dari segala kejelekan \r\nsebagajmana yang nabi-Mu Muhamad mohon \r\nperlindungan. Engkaulah Yang Maha Pemberi \r\nPertolongan, dan kepada-Mulah puncak segala \r\npengharapan. Tiada daya upaya untuk \r\nmeninggalkan ma'siat dan tiada kekuatan untuk\r\nmelakukan ibadah kecuali atas pertolongan \r\nAllah.","source":"hadits"},{"judul":"Doa Teguh Pendirian","doa":"اَللَّهُمَّ اِنِّى اَسْأَلُكَ الثَّبَاتَ فِى الاَمْرِ وَاَسْأَلُكَ الْعَزِيْمَة فِى الرُّشْدِ. وَاَسْأَلُكَ شُكْرَ نِعْمَتِكَ وَحُسْنَ عِبَادَتِكَ وَاَسْأَلُكَ لِسَانًا صَادِقًا وَقَلْبًا سَلِيْمًا وَاَعُوْذُبِكَ مِنْ شَرِّ مَا تَعْلَمُ وَاَسْأَلُكَ مِنْ خَيْرِ مَا تَعْلَمُ، وَاَسْتَغْفِرُكَ مِمَّا تَعْلَمُ اِنَّكَ اَنْتَ عَلاَّمُ الْغُيُوْبِ","latin":"","artinya":"Ya Allah, aku memohon \r\nkepada-Mu ketegaran dalam menghadapi segala \r\npermasalahan. Aku memohon dengan sangat \r\nkepada-Mu untuk berkenan memberikan \r\ncurahan petunjuk, serta aku memohon kepada-\r\nMu dapat mensyukuri nikmat dan rajin \r\nmelakukan ibadah. Aku mernohon kepada-Mu \r\nlisan yang jujur dan hati yang lurus. Aku \r\nberlindung kepada-Mu dari kejelekan yang \r\nEngkau ketahui, dan aku memohon kepada-Mu \r\nkebaikan yang Engkau ketahui, serta aku \r\nmemohon kepada-Mu curahan ampunan dari \r\nsegala dosa yang Engkau ketahui. Sebab hanya \r\nEngkaulah Yang Maha Mengetahui segala yang \r\nghaib.","source":"hadits"},{"judul":"Doa Pembuka Rizqi dari Setiap Penjuru","doa":"اَللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍعَدَدَ اَنْوَاعِ الرِّزْقِ وَالْفُتُوْحَاتِ، بَابَاسِطَ الَّذِيْ يبَْسُطُ الرِّزْقَ لِمَنْ يَشَآء بِغَيْرِحِسَابٍ اُبْسُطْ عَلَي رِزْقًا كَثِيْرًا مِنْ كُلِّ جِهَةٍ مِنْ خَزَائِنِ رِزْقِكَ بِغَيْرمِنَّةٍ مَخْلُوْقٍ بِفَضْلِكَ وَكَرَمِكَ وَعَلَى اَلِهِ وَصَحْبِهِ وَسَلَّمَ","latin":"","artinya":"Wahai Allah limpahkanlah \r\nrahmat atas junjungan kita Nabi Muhammad \r\nSaw; sebanyak aneka rupa rizqi. Wahai Dzat \r\nYang Maha Meluaskan rizqi kepada orang yang \r\ndikehendaki-Nya tanpa hisab. Luaskan dan \r\nbanyakanlah rizqiku dari segenap setiap penjuru \r\ndan perbendaharaan rizqi-Mu tanpa pemberian \r\ndari makhluk, berkat kemurahan-Mu jua. Dan \r\nlimpahkanlah pula rahmat dan salam atas dan \r\npara sahabat beliau.","source":"pilihan"},{"judul":"Doa untuk Mendapatkan Rizqi yang Halal","doa":"اَللَّهُمَّ يَاغَنِيُّ يَاحمِيْدُ يَامُبْدِئُ يَامُعِيْدُ يَارَحِيْمُ يَاوَدُوْدُ اَغْنِنِى بِحَلاَلِكَ عَنْ حَرَامِكَ وَاكْفِنِى بِفَضْلِكَ عَمَّنْ سِوَاكَ وَصَلَّى اللهُ عَلَى مُحَمَّدٍ وَاَلِهِ وَصَحْبِهِ وَسَلَّمَ","latin":"","artinya":"Wahai Allah, wahai Dzat Yang \r\nMaha Kaya, wahai Dzat Yang Maha Terpuji, \r\nwahai Dzat Yang memulai, wahai Dzat Yang Mengembalikan, wahai Dzat Yang Maha \r\nPenyayang, wahai Dzat Yang Maha Mencintai. \r\nCukupilah kami dengan kehalalan-Mu dari \r\nkeharaman-Mu. Cukupilah kami dengan \r\nanugerah-Mu dari selain Engkau. Semoga Allah \r\nmelimpahkan rahmat dan salam atas junjungan \r\nkita Nabi Muhammad Saw. keluarga dan \r\nsahabat beliau.","source":"pilihan"},{"judul":"Doa Untuk Memudahkan Mata \r\nPencaharian","doa":"بِسْمِ اللهِ عَلَى نَفْسِي وَمَالِي وَدِيْنِي. اَللهُمَّ رَضِّنِى بِقَضَائِكَ وَبَارِكْ لِيْ فِيْمَا قُدِّرَ عَلَيْهِ حَتَّى لاَاُحِبُّ تَعْجِيْلَ مَااَخَّرْتَ وَلاَتَأْخِيْرَ مَاعَجَّلْتَ","latin":"","artinya":"Dengan nama Allah, semoga \r\nEngkau menjaga diri kami, harta kami dan \r\nagama kami. Wahai Allah, ridhailah kami dari \r\nketetapan-Mu dan berilah berkah kepada kami pada segala apa yang telah Engkau putuskan \r\nsehingga kami Tidak suka apa yang Engkau \r\nmempercepatkan apa yang Engkau akhirkan dan \r\ntidak pula menyukai mengakhirkan apa yang, \r\nEngkau cepatkan.","source":"pilihan"},{"judul":"Doa Menjenguk Orang Sakit","doa":"اللَّهُمَّ رَبَّ النَّاسِ مُذْهِبَ الْبَاسِ اشْفِ أَنْتَ الشَّافِى لاَ شَافِىَ إِلاَّ أَنْتَ ، شِفَاءً لاَ يُغَادِرُ سَقَمًا","latin":"","artinya":"Ya Allah Wahai Tuhan segala manusia, hilangkanlah penyakitnya, sembukanlah ia. (Hanya) Engkaulah yang dapat menyembuhkannya, tidak ada kesembuhan melainkan kesembuhan dariMu, kesembuhan yang tidak kambuh lagi.","source":"pilihan"},{"judul":"Doa Mohon Rahmat dan Ampunan","doa":"اللَّهُمَّ إنِّي أسْألُكَ مُوجِبَاتِ رَحْمَتِكَ، وَعَزَائِمَ مَغْفِرَتِكَ، والسَّلامَةَ مِنْ كُلِّ إثْمٍ، والغَنِيمَةَ مِنْ كُلِّ بِرٍّ ، والفَوْزَ بالجَنَّةِ ، والنَّجَاةَ مِنَ النَّارِ","latin":"","artinya":"Ya Allah aku mohon kepada-\r\nMu segala hal yang mendatangkan rahmat-Mu \r\ndan keteguhan ampunan-Mu selamat dari segala dosa dan beruntung dengan mendapat berbagai \r\nkebaikan, beruntung memperoleh surge, \r\nterhindar dari siksa neraka.","source":"pilihan"},{"judul":"Doa Ketika Bangun Tidur","doa":"اَلْحَمْدُ ِللهِ الَّذِى أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","latin":"","artinya":"Segala puji bagi Allah yang menghidupkan kami kembali setelah mematikan kami dan kepada Allah kami akan dibangkitkan.","source":"harian"},{"judul":"Doa Ketika Mimpi Baik","doa":"اَلْحَمْدُ ِللهِ الَّذِيْ قَطْلَ الْحَاجَتِ","latin":"","artinya":"Segala puji bagi Allah yang telah memberi hajatku","source":"harian"},{"judul":"Doa Ketika Mimpi Buruk","doa":"أَللَّهُمَّ إِنِّى أَعُوْذُ بِكَ مِنْ عَمَلِ الشَّيْطَان وَسَيِّئاَتِ اْلأَحْلاَمِ","latin":"","artinya":"Ya Allah, sesungguhnya aku berlindung kepada-Mu dari perbuatan setan dan dari mimpi-mimpi buruk.","source":"harian"},{"judul":"Doa Masuk WC","doa":"اللَّهُمَّ إِنِّى أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِث","latin":"","artinya":"Ya Allah, sesungguhnya aku berlindung kepada-Mu dari setan-setan lelaki dan setan-setan perempuan.","source":"harian"},{"judul":"Doa Istinja","doa":"اَللّٰهُمَّ حَسِّنْ فَرْجِىْ مِنَ الْفَوَاخِشِ وَظَهِّرْ قَلْبِيْ مِنَ النِّفَاقِ","latin":"","artinya":"Ya Allah bersihkanlah farjiku (kemaluan) dari keburukan dan bersihkan hatiku dari nifaq (kemunafikan).","source":"harian"},{"judul":"Doa Keluar WC","doa":"الْحَمْدُ الِلّٰهِ الَّذِىْ اَذْهَبَ عَنِّى اْلاَذَى وَعَافَانِىْ","latin":"","artinya":"Segala puji milik Allah yang telah menghilangkan kotoran dari badanku dan yang telah menyejahterakan.","source":"harian"},{"judul":"Doa Hendak Berpakaian","doa":"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا هُوَ لَهُ ، وَأَعُوْذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا هُوَ لَهُ","latin":"","artinya":"Ya Allah, Sesungguhnya aku memohon kepada-Mu kebaikan pakaian ini dan kebaikan sesuatu yang di dalamnya, dan aku berlindung kepada-Mu dari keburukan pakaian ini dan keburukan sesuatu yang ada di dalamnya.","source":"harian"},{"judul":"Doa Ketika Bercermin","doa":"اَللّٰهُمَّ كَمَا حَسَّـنْتَ خَلْقِـيْ فَحَسِّـنْ خُلُقِـيْ","latin":"","artinya":"Ya Allah sebagaimana Engkau telah ciptakan aku dengan baik, maka perbaikilah akhlakku.","source":"harian"},{"judul":"Doa Sebelum Makan","doa":"اللَّهُمَّ بارِكْ لَنا فِيما رَزَقْتَنا وَقِنا عَذَابَ النَّارِ","latin":"","artinya":"Ya Allah berkatilah rezeki yang telah kau limpahkan pada kami, dan peliharalah kami dari azab api neraka.","source":"harian"},{"judul":"Doa Sesudah Makan","doa":"اَلْحَمْدُ ِللهِ الَّذِيْنَ اَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ","latin":"","artinya":"Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami termasuk golongan orang muslim.","source":"harian"},{"judul":"Doa Berpergian","doa":"اَللّٰهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِعَنَّابُعْدَهُ اَللّٰهُمَّ اَنْتَ الصَّاحِبُ فِى السَّفَرِوَالْخَلِيْفَةُفِى الْاَهْلِ","latin":"","artinya":"Ya Allah, mudahkanlah kami bepergian ini, dan dekatkanlah kejauhannya. Ya Allah yang menemani dalam bepergian, dan Engkau pula yang melindungi keluarga.","source":"harian"},{"judul":"Doa Naik Kendaraan Darat","doa":"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ","latin":"","artinya":"Maha Suci Rabb yang menundukkan kendaraan ini untuk kami, padahal kami sebelumnya tidak mampu menguasainya. Dan sesungguhnya kami akan kembali kepada Robb kami (di hari kiamat).","source":"harian"},{"judul":"Doa Naik Kendaraan Laut","doa":"بِسْمِ اللهِ مَجْرَهَا وَمُرْسَهَآاِنَّ رَبِّىْ لَغَفُوْرٌرَّحِيْمٌ","latin":"","artinya":"Dengan nama Allah yang menjalankan kendaraan ini berlayar dan berlabuh. Sesungguhnya Tuhanku benar-benar Maha Pengampun lagi Maha Penyayang.","source":"harian"},{"judul":"Doa Tiba ditempat Tujuan","doa":"اَلْحَمْدُ ِللهِ الَّذِى سَلَمَنِى وَالَّذِى اَوَنِى وَالَّذِى جَمَعَ الشَّمْلَ بِئ","latin":"","artinya":"Segala puji bagi Allah, yang telah menyelamatkan akau dan yang telah melindungiku dan yang mengumpulkanku dengan keluargaku.","source":"harian"},{"judul":"Doa Melepas Pakaian","doa":"بِسْمِ اللهِ الَّذِيْ لاَ إِلَهَ إِلَّا هُوَ","latin":"","artinya":"Dengan nama Allah yang tiada Tuhan selain-Nya.","source":"harian"},{"judul":"Doa Sebelum Tidur","doa":"بِاسْمِكَ اللهُمَّ أَحْيَا وَأَمُوْتُ","latin":"","artinya":"Dengan menyebut nama-Mu, Ya Allah, aku hidup dan dengan menyebut nama-Mu aku mati.","source":"harian"},{"judul":"Doa Setelah Bangun Tidur","doa":"الحَمْدُ للهِ الَّذِي أَحْيَانَا بعْدَ مَا أماتَنَا وإِلَيْهِ النُّشُورُ","latin":"","artinya":"Segala puji bagi Allah yang telah menghidupkan kami sesudah kami mati (membangunkan dari tidur) dan hanya kepada-Nya kami dikembalikan.","source":"harian"},{"judul":"Doa Terkejut Bangun Dari Tidur","doa":"أَعُوْذً بِكَلِمَاتِ اللهِ تَامَّةِ مِنْ غَضَبِهِ وَمِنْ شَرِّ عِبَادِهِ وَمِنْ هَمَزَاتِ الشَّيَاطِيْنِ وَأَنْ يَحْضُرُوْنَ","latin":"","artinya":"Aku berlindung dengan kalimah Allah yang sempurna dari kemarahan Allah dari kejahatan hamba-hamba-Nya dan dari gangguan setan dan dari kehadiran mereka.","source":"harian"},{"judul":"Doa Ketika Duduk Setelah Tidur","doa":"لَاإِلٰهَ الاَّ أَنتَ سُبحَانَكَ اللّٰهُمَّ زِدْنِي عِلمًا وَلا تُزِغ قَلبِي بَعْدَ إِذْ هَدَيتَنِي وَهَب لِي مِن لَدُنكَ رَحمَةً إِنَّكَ أَنْتَ الْوَهَّابِ","latin":"","artinya":"Tidak ada Tuhan melainkan Engkau, maha suci Engkau ya Allah, aku minta ampun kepada-Mu tentang dosa-dosaku, dan aku mohon rahmat-Mu tentang dosa-dosaku, dan aku mohon rahmat-Mu. Ya Allah, tambahlah ilmuku dan janganlah Engkau gelincirkan hatiku setelah Engkau memberi petunjuk kepadaku, dan karuniakanlah rahmat untuk-ku daripada-Mu, sesungguhnya Engkaulah yang maha Memberi.","source":"harian"},{"judul":"Doa Menjelang Shalat Shubuh","doa":"اَللَّهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ ضِيْقِ الدُّنْيَا وَضِيْقِ يَوْمِ اْلقِيَامَةِ","latin":"","artinya":"Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kesempitan dan kesempitan hari kiamat.","source":"harian"},{"judul":"Doa Menyambut Datangnya Pagi","doa":"اَصْبَحْنَاوَاَصْبَحَ الْمُلْكُ لِلَّهِ عَزَّ وَجَلَّ وَالحَْمْدُ للهِ وَالْكِبْرِيَاء وَالْعَظَمَة لِلَّهِ وَالخَْلْقُ وَاْلاَمْرُ وَاللَّيْلُ وَالنَّهَارُ وَمَا سَكَنَ فِيْهِمَا لِلَّهِ تَعَالَى. اللَّهُمَّ اجْعَلْ اَوَّلَ هَذَا النَّهَارِ صَلاَحًا وَاَوْسَطَه نَجَاحًا وَآخِرَه فَلاَحًا يَا اَرْحَمَ الرَّاحِمِين","latin":"","artinya":"Kami telah mendapatkan Subuh dan jadilah segala kekuasaan kepunyaan Allah, demikian juga kebesaran dan keagungan, penciptaan makhluk, segala urusan, malam dansiang dan segala yang terjadi pada keduanya, semuanya kepunyaan Allah Ta’ala. Ya Allah, jadikanlah permulaan hari ini suatu kebaikan dan pertengahannya suatu kemenangan dan penghabisannya suatu kejayaan, wahai Tuhan yang paling Penyayang dari segala penyayang.","source":"harian"},{"judul":"Doa Mohon Ilmu yang Bermanfaat","doa":"اللَّهُمَّ إنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً","latin":"","artinya":"Ya Allah, Sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik dan amalan yang diterima.","source":"harian"},{"judul":"Doa Menyambut Petang Hari","doa":"أَمْسَيْنَا وَأَمْسَى المُلْكُ للهِ، وَالحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الكَسْلِ وَسُوْءِ الكِبَرِ، أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي القَبْرِ","latin":"","artinya":"Kami telah mendapatkan petang, dan jadilah kekuasaan dan segala puji kepunyaan Allah, tidak ada sekutu bagi-Nya. Ya Allah, sesungguhnya aku mohon kepada-Mu kebaikan malam ini dan kebaikan yang terdapat\npadanya dan aku berlindung dengan-Mu dari kejahatannya dan kejahatan yang terdapat padanya. Ya Allah, aku berlindung kepada-Mu dari malas, tua bangka, dan dari keburukan lanjut umur dan gangguan dunia dan azab kubur.","source":"harian"},{"judul":"Doa Masuk Rumah","doa":"اَللهُمَّ اِنّىْ اَسْأَلُكَ خَيْرَالْمَوْلِجِ وَخَيْرَالْمَخْرَجِ بِسْمِ اللهِ وَلَجْنَا وَبِسْمِ اللهِ خَرَجْنَا وَعَلَى اللهِ رَبّنَا تَوَكَّلْنَا","latin":"","artinya":"Ya Allah, sesungguhnya aku mohon kepada-Mu baiknya tempat masuk dan baiknya tempat keluar dengan menyebut nama Allah kami masuk, dan dengan menyebut nama Allah kami keluar dan kepada Allah Tuhan kami, kami bertawakkal.","source":"harian"},{"judul":"Doa Keluar Rumah","doa":"بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ","latin":"","artinya":"Dengan nama Allah, aku bertawakkal kepada Allah. Tiada daya dan kekuatan kecuali dengan Allah.","source":"harian"},{"judul":"Doa Menuju Masjid","doa":"اللَّهُمَّ اجْعَلْ فِى قَلْبِى نُورًا وَفِى لِسَانِى نُورًا وَاجْعَلْ فِى سَمْعِى نُورًا وَاجْعَلْ فِى بَصَرِى نُورًا وَاجْعَلْ مِنْ خَلْفِى نُورًا وَمِنْ أَمَامِى نُورًا وَاجْعَلْ مِنْ فَوْقِى نُورًا وَمِنْ تَحْتِى نُورًا. اللَّهُمَّ أَعْطِنِى نُورًا","latin":"","artinya":"Ya allah jadikanlah hatiku bercahaya, lisanku bercahaya, pendengaranku bercahaya, penglihatanku bercahaya. Jadikanlah Ya Allah belakangku bercahaya, depanku bercahaya, atasku bercahaya dan bawahku bercahaya. Ya Allah, berikanlah cahaya untukku.","source":"harian"},{"judul":"Doa Masuk Masjid","doa":"اَللّٰهُمَّ افْتَحْ لِيْ اَبْوَابَ رَحْمَتِكَ","latin":"","artinya":"Ya Allah, bukalah untukku pintu-pintu rahmat-Mu.","source":"harian"},{"judul":"Doa Keluar Masjid","doa":"اَللّٰهُمَّ اِنِّى اَسْأَلُكَ مِنْ فَضْلِكَ","latin":"","artinya":"Ya Allah, sesungguhnya aku memohon keutamaan dari-Mu.","source":"harian"},{"judul":"Doa Ketika Hendak Bersetubuh","doa":"بِسْمِ اللهِ اَللّهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا","latin":"","artinya":"Dengan menyebut nama Allah, ya Allah jauhkanlah kami dari (gangguan) setan dan jauhkanlah setan dari rezeki yang Engkau anugerahkan kepada kami.","source":"harian"},{"judul":"Doa Masuk Pasar","doa":"باسْمِ اللَّهِ اللَّهُمَّ إنِّي أسألُكَ خَيْرَ هَذِهِ السُّوقِ وَخَيْرَ ما فِيها وأعُوذُ بِكَ مِنْ شَرّها وَشَرّ مَا فِيهَا اللَّهُمَّ إنِّي أعُوذُ بِكَ أنْ أُصِيبَ فِيْهَا يَمِيْناً فاجِرَةً أوْ صَفْقَةً خَاسِرَةً","latin":"","artinya":"Dengan nama Allah, ya Allah, aku memohon kebaikan dari pasar ini dan kebaikan dari apa yang ada di dalamnya. Aku berlindung dari keburukan pasar ini dan keburukan apa yang ada di dalamnya. Ya Allah, aku berlindung dari sumpah palsu dan transaksi yang merugikan.","source":"harian"},{"judul":"Doa Agar Tidak Pikun","doa":"اَللَّهُمَّ اجْعَلْ نَفْسِيْ مُطْمَئِنَّةً، تُؤْمِنُ بِلِقَائِكَ، وَتَرْضَى بِقَضَائِكَ","latin":"","artinya":"Ya Allah, jadikan jiwa kami menjadi tenang, beriman akan adanya pertemuan dengan-Mu, dan rela atas garis yang Engkau tentukan.","source":"harian"},{"judul":"Doa Susah Tidur","doa":"اللَّهُمَّ غَارَتِ النُّجُومُ وَهَدَأَتِ الْعُيُونُ وَأَنْتَ حَيٌّ قَيُّومٌ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ يَا حَيُّ يَا قَيُّومُ أَهْدِئْ لَيْلِيْ وَأَنِمْ عَيْنِي","latin":"","artinya":"Ya Allah, sunyilah semua \r\nbintang dan tenanglah semua mata, dan Tuhan \r\nyang hidup dan berdiri sendiri. Tuhan tidak \r\nmengantuk dan tidak tidur. Wahai Tuhan yang \r\nhidup dan berdiri sendiri. Tenangkanlah \r\nmalamku ini dan tidurkanlah mataku.","source":"harian"},{"judul":"Doa Pasien yang Tidak Ada Harapan Sembuh Lagi (dibaca pasien)","doa":"اللَّهُمَّ أَحْيِنِي مَا كَانَتِ الْحَيَاةُ خَيْرًا لِي، وَتَوَفَّنِي إِذَا كَانَتِ الْوَفَاةُ خَيْرًا لِي","latin":"","artinya":"Ya Allah, hidupkanlah aku selama kehidupan itu baik bagiku, dan wafatkanlah aku selama wafat itu baik bagiku.","source":"harian"},{"judul":"Doa Pasien yang Tidak Ada Harapan Sembuh Lagi (dari orang lain & keluarga)","doa":"اللَّهُمَّ أَحْيِهِ مَا كَانَتِ الْحَيَاةُ خَيْرًا لَهُ، وَتَوَفَّهُ إِذَا كَانَتِ الْوَفَاةُ خَيْرًا لَهُ","latin":"","artinya":"Ya Allah, hidupkanlah dia selama kehidupan itu baik baginya, dan wafatkanlah dia selama wafat itu baik baginya.","source":"harian"},{"judul":"Doa Sesudah Wudhu","doa":"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِى مِنَ التَّوَّابِينَ وَاجْعَلْنِى مِنَ الْمُتَطَهِّرِينَ وَاجْعَلنِى مِن عِبَادِكَ الصَّالِحِيْن","latin":"","artinya":"Aku bersaksi bahwa tiada Tuhan selain Allah yang Maha Esa dan tiada sekutu bagi-Nya. Dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang yang bertaubat dan jadikanlah aku termasuk orang yang menyucikan diri, dan jadikanlah aku termasuk orang yang soleh.","source":"ibadah"},{"judul":"Doa Setelah Mendengar Adzan","doa":"اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ سَيِّدَنَـامُحَمـَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ وَابْعَثْهُ مَقَامًا المَحْمُودًا الَّذِيْ وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ","latin":"","artinya":"Ya Allah, Rabb pemilik seruan yang sempurna ini (adzan), dan sholat yang ditegakkan, berikan lah kepada Nabi Muhammad al-wasilah (kedudukan mulia di sisi-Mu) dan keutamaan, dirikan untuknya tempat terpuji seperti yang telah Engkau janjikan kepadanya.","source":"ibadah"},{"judul":"Doa Sebelum Shalat","doa":"رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ","latin":"","artinya":"Ya Tuhanku aku berlindung kepada Engkau dari bisikan-bisikan setan. Dan aku berlindung (pula) kepada Engkau ya Tuhanku, dari kedatangan mereka kepadaku.","source":"ibadah"},{"judul":"Doa Sesudah Shalat Dhuha","doa":"اَللّٰهُمَّ اِنَّ الضُّحَآءَ ضُحَاءُكَ وَالْبَهَاءَ بَهَاءُكَ وَالْجَمَالَ جَمَالُكَ وَالْقُوَّةَ قُوَّتُكَ وَالْقُدْرَةَ قُدْرَتُكَ وَالْعِصْمَةَ عِصْمَتُكَ اَللّٰهُمَّ اِنْ كَانَ رِزْقِى فِى السَّمَآءِ فَأَنْزِلْهُ وَاِنْ كَانَ فِى اْلاَرْضِ فَأَخْرِجْهُ وَاِنْ كَانَ مُعَسَّرًا فَيَسِّرْهُ وَاِنْ كَانَ حَرَامًا فَطَهِّرْهُ وَاِنْ كَانَ بَعِيْدًا فَقَرِّبْهُ بِحَقِّ ضُحَاءِكَ وَبَهَاءِكَ وَجَمَالِكَ وَقُوَّتِكَ وَقُدْرَتِكَ آتِنِىْ مَآاَتَيْتَ عِبَادَكَ الصَّالِحِيْنَ","latin":"","artinya":"Wahai Tuhanku, sesungguhnya waktu Dhuha adalah waktu Dhuha-Mu, keagungan adalah keagungan-Mu, keindahan adalah keindahan-Mu, kekuatan adalah kekuatan-Mu, dan kekuasaan adalah kekuasaan-Mu serta penjagaan adalah penjagaan-Mu. Ya Allah, jika rizqiku masih di atas langit, turunkanlah dan jika ada di dalam bumi, keluarkanlah. Jika sukar mudahkanlah, jika haram sucikanlah, jika masih jauh dekatkanlah, berkat waktu Dhuha, keagungan, keindahan, kekuatan dan kekuasaan-Mu, limpahkanlah kepada kami segala yang telah Engkau limpahkan kepada hamba-hamba-Mu yang saleh.","source":"ibadah"},{"judul":"Doa Setelah Shalat Istikharah","doa":"اَللّٰهُمَّ إِنِّيْ أَسْتَخِيْرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيْمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوْبِ. اَللّٰهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا اْلأَمْرَ .... خَيْرٌ لِيْ فِيْ دِيْنِيْ وَمَعَاشِيْ وَعَاقِبَةِ أَمْرِيْ فَاقْدُرْهُ لِيْ وَيَسِّرْهُ لِيْ ثُمَّ بَارِكْ لِيْ فِيْهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا اْلأَمْرَ شَرٌّ لِيْ فِيْ دِيْنِيْ وَمَعَاشِيْ وَعَاقِبَةِ أَمْرِيْ فَاصْرِفْهُ عَنِّيْ وَاصْرِفْنِيْ عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِيْ بِهِ","latin":"","artinya":"Ya Allah, sesungguhnya aku meminta pilihan yang tepat kepada-Mu dengan ilmu pengetahuan-Mu dan aku mohon kekuasaan-Mu (untuk mengatasi persoalanku) dengan kemahakuasaan-Mu. Aku mohon kepada-Mu sesuatu dari anugerah-Mu Yang Maha Agung, sesungguhnya Engkau Mahakuasa, sedang aku tidak kuasa, Engkau mengetahui, sedang aku tidak mengetahuinya dan Engkau adalah Maha Mengetahui hal yang ghaib. Ya Allah, apabila Engkau mengetahui bahwa urusan ini (orang yang mempunyai hajat hendaknya menyebut persoalannya) lebih baik dalam agamaku, dan akibatnya terhadap diriku sukseskanlah untuk ku, mudahkan jalannya, kemudian berilah berkah. Akan tetapi apabila Engkau mengetahui bahwa persoalan ini lebih berbahaya bagiku dalam agama, perekonomian dan akibatnya kepada diriku, maka singkirkan persoalan tersebut, dan jauhkan aku daripadanya, takdirkan kebaikan untuk ku di mana saja kebaikan itu berada, kemudian berilah kerelaan-Mu kepadaku.","source":"ibadah"},{"judul":"Doa Setelah Shalat Tahajud","doa":"اَللهُمَّ رَبَّنَا لَكَ الْحَمْدُ اَنْتَ قَيِّمُ السَّمَوَاتِ وَاْلاَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ اَنْتَ مَلِكُ السَّمَوَاتِ واْلاَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ اَنْتَ نُوْرُ السَّمَوَاتِ وَاْلاَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ اَنْتَ الْحَقُّ وَوَعْدُكَ الْحَقُّ وَلِقَاءُكَ حَقٌّ وَقَوْلُكَ حَقٌّ وَالْجَنَّةُ حَقٌّ وَالنَّارُ حَقٌّ وَالنَّبِيُّوْنَ حَقٌّ وَمُحَمَّدٌ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ حَقٌّ وَالسَّاعَةُ حَقٌّ. اَللهُمَّ لَكَ اَسْلَمْتُ وَبِكَ اَمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَاِلَيْكَ اَنَبْتُ وَبِكَ خَاصَمْتُ وَاِلَيْكَ حَاكَمْتُ فَاغْفِرْلِيْ مَاقَدَّمْتُ وَمَا اَخَّرْتُ وَمَا اَسْرَرْتُ وَمَا اَعْلَنْتُ وَمَا اَنْتَ اَعْلَمُ بِهِ مِنِّيْ. اَنْتَ الْمُقَدِّمُ وَاَنْتَ الْمُؤَخِّرُ لاَاِلَهَ اِلاَّ اَنْتَ. وَلاَ حَوْلَ وَلاَ قُوَّةَ اِلاَّ بِاللهِ","latin":"","artinya":"Ya Allah, Tuhan kami, segala puji bagi-Mu, Engkau penegak langit, bumi, dan makhluk di dalamnya. Segala puji bagi-Mu, Engkau penguasa langit, bumi, dan makhluk di dalamnya. Segala puji bagi-Mu, Engkau cahaya langit, bumi, dan makhluk di dalamnya. Segala puji bagi-Mu, Engkau Maha Benar. Janji-Mu benar. Pertemuan dengan-Mu kelak itu benar. Firman-Mu benar adanya. Surga itu nyata. Neraka pun demikian. Para nabi itu benar. Demikian pula Nabi Muhammad SAW itu benar. Hari Kiamat itu benar. Ya Tuhanku, hanya kepada-Mu aku berserah. Hanya kepada-Mu juga aku beriman. Kepada-Mu aku pasrah. Hanya kepada-Mu aku kembali. Karena-Mu aku rela bertikai. Hanya pada-Mu dasar putusanku. Karenanya ampuni dosaku yang telah lalu dan yang terkemudian, dosa yang kusembunyikan dan yang kunyatakan, dan dosa lain yang lebih Kau ketahui ketimbang aku. Engkau Yang Maha Terdahulu dan Engkau Yang Maha Terkemudian. Tiada Tuhan selain Engkau. Tiada daya upaya dan kekuatan selain pertolongan Allah.","source":"ibadah"},{"judul":"Doa Masuk kota Mekkah","doa":"اَللّٰهُمَّ هٰذَا حَرَمُكَ وَأَمْنُكَ فَحَرِّمْ لَحْمِيْ وَدَمِيْ وَشَعْرِيْ وَبَشَرِيْ عَلَى النَّارِ وَاٰمِنِّيْ مِنْ عَذَابِكَ يَوْمَ تَبْعَثُ عِبَادَكَ وَاجْعَلْنِيْ مِنْ أَوْلِيَآئِكَ وَأَهْلِ طَاعَتِكَ","latin":"","artinya":"Ya Allah kota ini adalah tanah Haram-Mu dan tempat yang aman, maka hindarkanlah daging, darah, rambut, bulu dan kulitku dari neraka. Amankanlah aku dari siksa-Mu pada hari Engkau membangkitkan aku ke dalam golongan aulia-Mu dan ahli ta’at pada-Mu.","source":"haji"},{"judul":"Doa Masuk Masjidil Haram","doa":"اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْجَنَّةَ دَارَالسَّلَامَ تَبَارَكْتَ وَتَعَالَيْتَ يَا ذَاالْجَلَالِ وَاْلإِكْرَامِ. اَللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ وَمَغْفِرَتِكَ وَأَدْخِلْنِيْ فِيْهَا. بِسْمِ اللهِ وَالْحَمْدُ ِللهِ وَالصَّلَاةُ وَالسَّلَامُ عَلٰى رَسُوْلِ اللهِ","latin":"","artinya":"Ya Allah, Engkau sumber keselamatan dan dari-Mulah datangnya keselamatan, hidupkanlah kami wahai Tuhan kami dengan keselamatan, dan tempatkanlah kami pada surga, negeri keselamatan. Maha banyak anugerah-Mu dan Maha Tinggi Engkau wahai Tuhan yang memiliki keagungatan dan kehormatan. Ya Allah ampunilah dosa-dosaku dan bukakanlah pintu-pintu rahmat-Mu. (Aku masuk masjid ini) dengan Nama Allah disertai segala puji bagi Allah, serta salawat dan salamat untuk Rasulullah SAW.","source":"haji"},{"judul":"Doa Ketika Melihat Ka'bah","doa":"اللَّهُمَّ زِدْ هَذَا الْبَيْتَ تَشْرِيفًا وَتَعْظِيمًا وَتَكْرِيمًا وَمَهَابَةً وَزِدْ مَنْ شَرّفَهُ وَكَرّمَهُ مِمَّنْ حَجَّهُ أَوِاعْتَمَرَهُ تَشْرِيفًا وَتَكْرِيمًا وَتَعْظِيمًا وَبِرًّا","latin":"","artinya":"Ya Allah, tambahkanlah kemuliaan, kehormatan, keagungan dan kehebatan pada Baitullah ini dan tambahkanlah pula pada orang-orang yang memuliakan, menghormati dan mengagungkannya diantara mereka yang berhaji atau yang berumroh padanya dengan kemuliaan, kehormatan, kebesaran dan kebaikan.","source":"haji"},{"judul":"Doa Masuk Kota Madinah","doa":"اللَّهُمَّ هَذَا حَرَامُ رَسُولِكَ وَاجْعَلْهُ وِقَايَةً مِنَ النَّارِ َوأَمَنَةً مِنَ الْعَذَابِ وَسُوءَ الحِسَابِ","latin":"","artinya":"Ya Allah, negeri ini adalah tanah haram Rasul Mu Muhammad SAW, maka jadikanlah penjaga bagiku dari neraka, aman dari siksa dan buruknya hisab (perhitungan di hari kemudian.","source":"haji"},{"judul":"Doa Thawaf","doa":"سُبْحَانَ اللهِ وَالْحَمْدُ لِلَّهِ وَلَا اِلَهَ اِلَّا اللهُ وَاللهُ اَكْبَرْ وَلَا حَوْلَ وَلَا قُوَّةَ اِلِّا بِااللهِ الْعَلِيِّ الْعَظِيْمِ","latin":"","artinya":"Maha Suci Allah, segala puji milik Allah tidak ada Tuhan melainkan Allah, Allah Maha Besar dan tiada daya dan kekuatan melainkan atas pertolongan Allah yang Maha Tingi dan Maha Agung.","source":"haji"},{"judul":"Doa Thawaf 1","doa":"سُبْحَانَ اللهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللهَ اللهُ أَكْبَرُ. وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ. وَالصَّلَاةُ وَالسَّلاَمُ عَلَى رَسُولِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ. اللَّهُمَّ إِيْمَانًا بِكَ وَتَصَدِّيْقًا بِكِتَابِكَ وَوَفَاءاً بِعِبَادِكَ وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ. اللَّهُمَّ إِنِّي أَسْئَلُكَ الْعَفْوَى وَالْعَافِيَةَ الدَّائِمَةَ فِي الدِّيْنِ وَالدُّنْيَا وَالْأَخِرَةَ وَالْفَوْزَ بِالْجَنَّةِ وَالنَّجَاةِ مِنَ النَّارِ","latin":"","artinya":"Maha suci Allah, segala bentuk pujian hanya pantas disanjungkan kepada-Nya, sebab tiada Tuhan selain Allah, Dzat Yang Maha Besar. Tidak ada daya dan kekuatan kecuali berasal dari sisi-Nya yang Maha Mulia lagi Maha Agung. Shalawat serta salam semoga senantiasa tertuju kepada Rasulullah, sebagaimana Allah selalu mencurahkan shalawat dan salam kepada beliau. Ya Allah, aku melakukan tawaf ini hanya karena beriman kepada-Mu, membenarkan kitab-Mu, dan memenuhi janjiku pada-Mu, serta mengikuti sunnah Nabi-Mu Muhammad Saw. Ya Allah, sesungguhnya aku memohon ampunan kepada-Mu, kesehatan, danperlindungan yang kekal dalam menjalankan aturan agama, baik urusan dunia maupun akhiratku, juga untuk beroleh kenikmatan surga dan terhindar dari azab neraka.","source":"haji"},{"judul":"Doa Thawaf 2","doa":"اللَّهُمَّ إِنََ هَذَا الْبَيْتَ بَيْتُكَ وَالْحَرَاَم حَرَامُكَ وَالْأَمْنَ أَمْنُكَ وَالْعَبْدَ عَبْدُكَ وَأَنَا عَبْدُكَ وَابْنُ عَبْدِكَ وَهَذَا مَقَامُ عَيْذُكَ بِكَ مِنْ النَّارِ فَحَرِّمْ لُحُومُنَا وَبَشِّرْنَا عَلَى النَّارِ اللَّهُمَّ حَبِّبْ إِلَيْنَا الْإيْمَانَ وَزَيِّنْهُ فِي قَلُوبِنَا وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ وَاجْعَلْنَا مِنَ الرَّاشِدِينَ اللَّهُمَّ قِنِي عَذَابَكَ الْيَوْمَ تَبْعَثُ عِبَادَكَ اللُّهُمَّ ارْزُقْنَا الْجَنَّةَ بِغَيْرِ حِسَابٍ","latin":"","artinya":"Ya Allah, sesungguh ya Ka’bah ini adalah rumah-Mu, tanah yang mulia di sekitarnya adalah tanah-Mu, negeri yang aman ini adalah negeri-Mu, hamba ini adalah hamba-Mu, anak dari hamba-Mu, dan tempat ini adalah tempat para hamba berlindung kepada-Mu dari siksa api neraka. Haramkanlah daging dan kulit kami dari jilatan api neraka. Ya Allah, cintakanlah kami kepada iman dan biarkanlah keimanan itu menghiasi hati kami. Tanamkanlah kebencian terhadap perbuatan kufur, fasik, dan durhaka kepada-Mu, dan masukkanlah kami ke dalam golongan hamba-Mu yang mendapat petunjuk. Ya Allah, lindungilah aku dari azab-Mu pada hari Engkau kelak membangkitkan hamba-hamba-Mu. Ya Allah, anugerahkanlah surga kepadaku tanpa melalui perhitungan.","source":"haji"},{"judul":"Doa Thawaf 3","doa":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِن الشَّكِّ وَالشِرْكِ والشِّقَاقِ والنِّفَاقِ وسُوءِ الأَخْلاَقِ وَسُوءِ المَنْظَرِ وَالمُنْقَلِبِ فِي المَالِ والأَهْلِ والوَلَدِ اللَّهُمَّ إِنِّي أَسْألُكَ رِضَاكَ والجَنَّةَ وأَعُوذُبِكَ مِن سَخَطِكَ والنَّارِ وَاالهَمِّ إِنِّي أَعُوذُبِكَ مِنْ فِتْنَةِ القُبُرِ وأَعُوذُ بِكَ مِن فِتْنَةِ المَحْيَا والمَمَاتِ","latin":"","artinya":"Ya Allah, aku berlindung kepada-Mu dari keraguan syirik, bantah-bantahan, kemunafikan, akhlak yang buruk, dan penampilan serta kondisi kembali yang buruk, dalam hubungannya dengan harta benda, keluarga, dan anak-anak. Ya Allah, sesungguhnya aku memohon kepada-Mu keridhaan-Mu dan surga. Aku juga berlindung kepada-Mu dari murka-Mu dan siksa api neraka. Ya Allah, aku berlidung kepada-Mu dari fitnah kehidupan dan derita kematian.","source":"haji"},{"judul":"Doa Thawaf 4","doa":"اللَّهُمَّ اجْعَلْنِي حَجًّا مَبْرُورًا وَسَعْياً مَشْكُورًا وَذُنُباً مَغْفُورًا وَعَمَلًا صَالِحًا مَقْبُولًا وَتِجًارَةً لًنْ تَبُورًا. يَا عَالِمً مَا فِي الصُّدُورِِ أَخْرِجْنِي مِن الظُّلُمَاتِ إِلَى النُورِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مُوجِبَاتِ رَحْمَتِكَ وَعَزَائِمَ مَغْفِرَتِكَ وَالسَّلاَمَةَ مِن كُلِّ إِثْمٍ والغَنِيمَةَ مِن كُلِّ بِرٍّ والفَوْزَ بِالجَنَّةِ مِن النَّارِ رَبِّي قَنِّعْنِي بِمَا رَزَفَنِي وَبَارِكْ لِي فِيمَا أَعْطَيْتَنِي وَاخْلُفْ عَلَيْنَا كُلَّ غَيْبَةٍ مِنْكَ بِخَيْرٍ","latin":"","artinya":"Ya Allah, karunikanlah kepada kami haji yang mabrur, sa’i yang diterima, dosa yang diampuni, amal saleh yang diterima, dan usaha yang tidak mengalami kerugian. Wahai Tuhan Yang Maha Mengetahui segala yang terkandung dalam sanubari, keluarkanlah aku dari kegelapan menuju cahaya yang terang bendenrang. Ya Allah, aku memohon kepada-Mu segala urusan yang mendatangkan kasih sayang-Mu dan keteguhan ampunan-Mu, selamat dari segala desa dan beruntung karena memperoleh surga dan terhindar dari siksa api neraka. Ya Tuhanku, puaskanlah aku dengan anugerah yang telah Engkau berikan dan berkatilah untukku semua yang Engkau anugerahkan anugerahkan kepadaku dan gantilah segala yang terlepas dari pandanganku dengan kebaikan yang berasal dari sisi-Mu.","source":"haji"},{"judul":"Doa Thawaf 5","doa":"أللَّهُمَّ أَظِلَّنِي تَحْتَ ظِلِّ عَرْشِكَ يَوْمَ لاَ ظِلَّ إِلَّا ظِلَّكَ وَلَا بَقِيَ إِلَّا وَجْهَكَ وَأَسْفِنِي مِنْ حَوْضِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللهُ عَلَيْكَ وسَلَّم شُرْبَةً هَنِيئَةً مَرِيئَةً لَا أَظَؤُ بَعْدَهَا أَبَدًا. أللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرٍ مَا سَأَلَكَ مِنهُ نَبِيُّكَ مُحَمَّدٌ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَأَعُوُذُبِكَ مِنْ شَرِّ مَا عَاذَكَ مِنْهُ نَبِيُّكَ مُحَمَّدٌ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ اللَّهُمَّ إِنِّي أَسْأَلُكَ الجَنَّةَ وَنَعِيمَهَا وَمَا يُقَرِّبُنِي إِلَيْهَا مِنْ قَوْلٍ أَوْ فِعْلٍ أَوْ عَمَلٍ وَأَعُوذُبِكَ مِنَ النَّارِ وَمَا يُقَرِّبُنِي إِلَيْهَا مِنْ قَوْلٍ أَْو فِعْلٍ أَوْ عَمَلٍ","latin":"","artinya":"Ya Allah, lindungilah aku di bawah naungan singgasana-Mu pada hari ketika tak ada naungan selain naungan-Mu dan tidak ada yang kekal kecuali Dzat-Mu. Berikanlah aku minuman dari telaga Nabi-Mu, Muhammad Saw dengan minuman yang lezat, segar, dan nyaman, yang sesudah itu aku tidak akan merasa kehausan selamanya. Ya Allah, aku memohon kepada-Mu kebaikan yang domohonkan oleh Nabi-Mu, Muhammad Saw dan keburukan yang dimintakan perlindungan kepada-Mu. Ya Allah, aku memohon kepada-Mu surga serta kenikmatannya dan apa saja yang dapat mendekatkan aku kepadanya, baik ucapan maupun perbuatan, dan aku juga berlindung kepada-Mu dari api neraka serta apa saya yang mendekatkan aku kepadanya baik ucapan maupun perbuatan.","source":"haji"},{"judul":"Doa Thawaf 6","doa":"اللَّهُمَّ إِنَّا لَكَ عَلَيَّ حُقُوقًا كَثِيرًا فِيمَا بَيْنِي وَبَيْنَكَ وَحُقُوقًا كثيرا فِيمَا بَيْنِي وَبَيْنَ خَلْقِكَ الَّلهُمَّ مَا كَانَ لَكَ مِنْهَا فَاغْفِرْهُ لِي وَمَا كَانَ لِخَلْقِكَ وَتَحَمَّلَهُ عَنِّي وَأَغْنِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَبِطَاعَتِكَ عنْ مَعْصِيَتِكَ وَبِفَضْلِكَ عَمَّنْ سِوَاكَ يَا وَاسِعَ المَغْفِرَةِ اللََّهُمَّ إِنَّ بَيْتَكَ عَظِيمٌ وَوَجْهَكَ كَرِيْمٌ وَأَنْتَ يَا اللَّهُمََّ حَلِيمٌ كَرِيمٌ عَظِيمٌ تُحِبُّ العَفْوَ فَاعْفُ عَنَّا","latin":"","artinya":"Ya Allah, sesungguhnya Eanhkau mempunyai banyak sekali hak dalam hubunganku dengan-Mu dan dengan makhluk-Mu. Ya Allah, apa yang menjadi hak-Mu kepadaku maka ampunilah diriku jika melalikannya. dan apa saja yang menjadi hak-Mu kepada makhluk-Mu maka tangguhkanlah dariku. Cukupkanlah aki dengan rezeki darisisi-Mu yang halal, terhindar dari kemaksiatan, dan dengan anugerah-Mu aku terhindar dari harapan terhadap selain Engkau, wahai Zat yang Maha Pengampun. Ya ALlah, sesungguhnya rumah-Mu (Ka’bah) ini sangat agung, Zat-Mu pun Maha Mulia, Engkau penyabar, Maha Pemurah, dan Maha Agung, serta sangat suka memberi ampunan, maafkan dan ampunilah aku.","source":"haji"},{"judul":"Doa Thawaf 7","doa":"اللَّهُمَّ إِنِّي أَسْأَلُكَ إِيْمَاناً كَامِلًا وَيَقِينًا صَادِقًا وَرِزْقًا وَاسِعًا وَقَلْبًا خَاشِعًا ولِسَانًا ذَاكِرًا وَحَلَالًا طَيِّبًا وَتَوْبَةً نَصُوحًا وَتَوْبَةً قَبْلَ المَوْتِ وَرَاحَةً عِنْدَ المَوْتِ وَمَغْفِرَةً وَرَحْمَةً بَعْدَ الَموْتِ وَالْعَفْوَ عِنْدَ الحِساَبِ واَلفَوْزَ بِالْجَنَّةِ وَالنَّجَاةِ مِنَ النَّارِ بِرَحْمَتِكَ يَا عَزِيْزُ بِاْلصَالِحِينَ","latin":"","artinya":"Ya Allah, aku memohon kepada-Mu iman yang sempurna, keyakinan yang benar, rezeki yang luas, hati yang khusuk, lisan yang selalu berzikir mengagungkan nama-Mu, rezeki yang halal dan baik, taubat yang diterima, taubat sebelum mati, ampunan pada saat diadakan perhitungan amal, keberuntungan memperoleh surga, rahmat dan kasih sayang-Mu, wahai Tuhan yang Maha Perkasa lagi Maha Pengampun. Ya Allah, berilah aku tambahan ilmu pengetahuan dan gabungkanlah aku ke dalam hamba-hamba-Mu yang saleh.","source":"haji"},{"judul":"Doa Setelah Thawaf","doa":"اللَّهُمَّ يَا رَبَّ البَيْتِ العَتِيْقِ، اَعْتِقْ رِقَابَنَا، وَرِقَابَ آبَائِنَا، وَأُمَّهَاتِنَا وَإخْوَانِنَا وَأَوْلاَدِنَا مِنْ النَارِ، يَا ذَا الجُوْدِ وَالكَرَمِ وَالفَضْلِ وَالمَنِّ وَالعَطَاءِ والإحْسَانِ اللَّهُمَّ أحْسِنْ عاقِبَتَنا في الأمُورِ كُلِّها، وأجِرْنا مِنْ خَزْي الدُّنْيَا وَعَذابِ الآخِرَةِ اللَّهُمَّ إِنِّيْ عَبْدُكَ وَابْنُ عَبْدِكَ، وَاقِفٌ تَحْتَ بَابِكَ مُلْتَزِمٌ بِأَعْتَابِكَ، مُتَذَلِّلٌ بَيْنَ يَدَيْكَ، أَرْجُو رَحْمَتَكَ، وَأَخْشَى عَذَابَكَ، يَاقَدِيْمَ الإِحْسَانِ اللَّهُمَّ إِنِّيْ أَسْألُكَ أَنْ تَرْفَعَ ذِكْرِيْ وَتَضَعَ وِزْرِيْ، وَتُصْلِحَ أَمْرِيْ، وَتُطَهِّرَ قَلْبِيْ، وَتُنَوِّرَ لِيْ فِيْ قَبْرِيْ، وَتَغْفِرَ لِيْ ذَنْبِيْ، وَأَسْألُكَ دَرَجَاتِ العُلَى مِنَ الجَنَّةِ","latin":"","artinya":"Ya Allah, yang memelihara Ka’bah ini, bebaskanlah dari kami, bapak dan ibu kami, saudara-saudara dan anak-anak kami dari siksa neraka, wahai Tuhan Yang Maha Pemurah, Dermawan dan mempunyai keutamaan, kemulian, kelebihan, anugerah, pemberian dan kebaikan. Ya Allah, perbaikilah kesudahan segenap urusan kami dan jauhkanlah dari kehinaan dunia dan siksa di akhirat. Ya Allah, sesungguhnya aku adalah hamba-Mu, anak dari hamba-Mu, tegak merapat berdiri di bawah pintu Ka’bah-Mu menundukkan diri dihadapan-Mu sambil mengharapkan rahmat-Mu, kasih sayang-Mu, dan takut akan siksa-Mu. Wahai Tuhan pemilik kebaikan abadi, aku mohon pada-Mu agar Engkau tinggikan namaku, hapuskan dosaku, perbaiki segala urusanku, bersihkan hatiku berikan cahaya kelak dalam kuburku. Ampunilah dosaku dan aku mohon pada-Mu martabat yang tinggi didalam surga.","source":"haji"},{"judul":"Doa Sa'i","doa":"الله اكبر، الله اكبر ، الله اكبر، اللَّهُمَّ اسْتَعْمَلْنِيْ بِسُنَةِ نَبِيِّكَ وَتَوَفَّنِيْ عَلَى مِلَّتِهِ وَأعِدْنِيْ مِنْ مُضِلَّاتِ الْفِتَنِ","latin":"","artinya":"Ya Allah, bimbinglah kami untuk beramal sesuai dengan sunnah Nabi-Mu dan matikanlah kami dalam keadaan Islam dan hindarkanlah kami dari fitnah/ujian yang menyesatkan.","source":"haji"},{"judul":"Doa Ihram","doa":"اللَّهُمَّ إِنِّي أُحَرِّمُ نَفْسِي مِنْ كُلِّ مَا حَرَّمْتَ عَلَى الْمُحْرِمِ فَارْحَمْنِي يَا أَرْحَمَ الرَّاحِمِيْنَ","latin":"","artinya":"Ya Allah, sesungguhnya aku mengharamkan diriku dari segala yang Engkau haramkan kepada orang yang berihram, karena itu rahmatilah aku wahai Allah Yang Maha Pemberi Rahmat.","source":"haji"},{"judul":"Doa Wukuf","doa":"أَكْثَرُ مَا دَعَا بِهِ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَشِيَّةَ عَرَفَةَ فِي الْمَوْقِفِ : ” اللَّهُمَّ لَكَ الْحَمْدُ كَالَّذِي نَقُولُ وَخَيْرًا مِمَّا نَقُولُ ، اللَّهُمَّ لَكَ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي وَإِلَيْكَ مَآبِي وَلَكَ رَبِّ تُرَاثِي ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَوَسْوَسَةِ الصَّدْرِ وَشَتَاتِ الْأَمْرِ ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا تَجِيءُ بِهِ الرِّيحُ","latin":"","artinya":"Ya Allah, segala puji untukMu, seperti apa yang Engkau firmankan dan yang baik dari apa-apa yang kami ucapkan. Ya Allah, bagi-Mu shalatku, ibadahku, hidupku dan matiku dan kepada-Mu tempat kembaliku dan kepada-Mulah pemeliharaan apa yang aku tinggalkan. Ya Allah, aku berlindung kepadaMu dari siksa kubur, dan keragu-raguan dalam hati serta kesulitan segala urusan. Ya Allah, aku berlindung kepada-Mu dari kejahatan yang dihembuskan oleh angin.","source":"haji"},{"judul":"Doa Kafarah Majlis","doa":"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَـٰهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ، وَأَتُوْبُ إِلَيْكَ","latin":"","artinya":"Maha Suci Engkau ya Allah, aku memuji-Mu. Aku bersaksi bahwa tidak ada sesembahan yang berhak disembah kecuali Engkau, aku minta ampun dan bertaubat kepada-Mu.","source":"lainnya"},{"judul":"Istighfar Nabi Khidir As","doa":"اَللَّهُمَّ إِنِّيْ أَسْتَغْفـِرُكَ مِنْ كُلِّ ذَنْبٍ تُبْتُ إِلَيْكَ مِنْهُ ثُمَّ عُدْتُ فِيْهِ وَأَسْتَغْفِرُكَ لِمَا وَعَدْتُكَ بِهِ مِنْ نَفْسِيْ ثُمَّ أَخْلَفْتُكَ فِيْهِ وَأَسْتَغْفِرُكَ لِمَا أَرَدْتُ بِهِ وَجْهَكَ الْكَرِيْمَ فَخَالَطَهُ غَيْرُكَ وَأَسْتَغْفِرُكَ مِنْ كُلِّ نِعْمَةٍ اَنْعَمْتَ عَلَيْهَا عَلَيَّ فَاسْتَعَنْتُ بِهَا عَلَى مَعْصِيَتِكَ وَأَسْتَغْفِرُكَ يَاعَالِمَ الْغَيْبِ وَالشَّهَادَةِ مِنْ كُلِّ ذَنْبٍ اَتَيْتُهُ فِيْ ضِيَاءِ النَّهَارِ وَسَوَادِ اللَّيْلِ، فِيْ مَلَإٍ وَخَلاَءٍ، وَسِـرٍّ وَعَلاَنِـيَّـةٍ يَاحَلِيْمُ","latin":"","artinya":"Ya Allah, sesungguhnya aku meminta ampun kepada-Mu dari segala dosa yang mana aku telah bertaubat kepada-Mu namun aku mengulanginya lagi. Sesungguhnya aku meminta ampun kepada-Mu atas apa yang aku telah berjanji kepada-Mu kemudian aku khilaf kepada-Mu. Sesungguhnya aku meminta ampun kepada-Mu atas apa yang telah aku maksudkan untuk berbakti hanya kepada-Mu kemudian ada sesuatu selain dirimu yang mencampurinya. Sesungguhnya aku meminta ampun kepada-Mu atas semua nikmat yang telah Engkau berikan kepadaku namun aku gunakan untuk bermaksiat kepada-Mu. Sesungguhnya aku meminta kepada-Mu, wahai Dzat Yang Maha Mengetahui alam ghaib dan alam nyata, dari setiap dosa yang aku lakukan di siang hari dan di waku malam, dalam keadaan ramai dan keadaan sepi, dalam keadaan sembunyi dan terang-terangan, wahai Dzat Yang Maha Pengampun.","source":"lainnya"},{"judul":"Shalawat Pengampun Dosa","doa":"صَلَّى اللهُ عَلَى نَبِيِّنَا مُحَمَّدٍ كُلَّمَا ذَكَرَهُ الذَّاكِرُوْنَ وَغَفَلَ عَنْ ذِكْرِهِ الْغَافِلُوْنَ","latin":"","artinya":"Ya Allah, limpahkanlah shalawat atas nabi kami, Nabi Muhammad SAW, selama orang-orang yang ingat menyebut-Mu dan orang-orang yang lalai lupa untuk menyebut-Mu.","source":"lainnya"},{"judul":"Shalawat Agar Mendapat Syafaat Rasulullah SAW","doa":"اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَاَنْزِلهُ الْمُنزَلَ الْمُقَرَّبَ مِنكَ يَومَ القِيَامَةِ ","latin":"","artinya":"Ya Allah, limpahkanlah \r\nshalawat kepada Muhammad dan tempatkanlah \r\nia di tempat yang dekat dengan-Mu di hari \r\nakhirat.","source":"lainnya"},{"judul":"Doa Taubatan Nasuha (Doa Nabi Adam)","doa":"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","latin":"","artinya":"Ya Tuhan kami, kami telah menzhalimi diri kami sendiri. Jika Engkau tidak mengampuni kami dan memberi rahmat kepada kami, niscaya kami termasuk orang-orang yang rugi.","source":"lainnya"},{"judul":"Doa Pembersih Seluruh Dosa","doa":"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","latin":"","artinya":"Ya Allah, sungguh aku telah menzhalimi diriku sendiri dengan kezhaliman yang banyak, sedangkan tidak ada yang dapat mengampuni dosa-dosa kecuali Engkau. Maka itu ampunilah aku dengan suatu pengampunan dari sisi-Mu, dan rahmatilah aku. Sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang.","source":"lainnya"},{"judul":"Doa Mohon Ketenteraman","doa":"رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًا نَّصِيرًا","latin":"","artinya":"Ya Tuhanku, masukkanlah aku ke dalam golongan yang benar dan keluarkanlah aku ke tempat orang-orang yang benar. Dan berikanlah aku di sisi-Mu kekuasaan (pemimpin) yang menolong.","source":"lainnya"},{"judul":"Doa Mohon Kedudukan","doa":"اَللّٰهُمَّ مَٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُ ۖ بِيَدِكَ ٱلْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ","latin":"","artinya":"Wahai Dzat yang memiliki seluruh kerajaan, Engkau yang memberikan kerajaan, harta dan kekuasaan di bumi bagi orang-orang yang Engkau kehendaki dari hamba-hamba Mu, dan Engkau pula yang mengambil kerajaan dari orang-orang yang Engkau kehendaki, dan Engkau memberikan kemuliaan di dunia dan di akhirat bagi siapa saja yang Engkau kehendaki, dan Engkau menjadikan kehinaan kepada orang yang Engkau kehendaki, di tangan Mu lah segala kebaikan, Sesungguhnya Engkau lah satu-satunya Dzat yang maha kuasa atas segala sesuatu.","source":"lainnya"}];
+var KATEGORI = {
+  quran: "Al-Quran",
+  hadits: "Hadits",
+  harian: "Doa Harian",
+  ibadah: "Ibadah",
+  haji: "Haji dan Umrah",
+  pilihan: "Pilihan",
+  lainnya: "Lainnya"
+};
+var AUTO_MS = 20000;
+
+var doaList = [];
+var current = 0;
+var filterKat = "semua";
+var query = "";
+var autoOn = false;
+var autoTimer = null;
+var progressAnim = null;
+
+var el = {};
+["totalDoa","card","cardBody","chipKategori","counter","judul","arab","latin","arti",
+ "acakBtn","salinBtn","autoBtn","autoLabel","prevBtn","nextBtn","progress","progressBar",
+ "q","clearBtn","filters","resultInfo","grid","empty","toast"].forEach(function(id){
+  el[id] = document.getElementById(id);
+});
+
+function bersih(s){
+  return String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+}
+function normalisasi(data){
+  if (!Array.isArray(data)) return [];
+  return data.map(function(d){
+    return {
+      judul: bersih(d.judul),
+      arab: bersih(d.doa),
+      latin: bersih(d.latin),
+      arti: bersih(d.artinya),
+      source: bersih(d.source).toLowerCase() || "lainnya"
+    };
+  }).filter(function(d){ return d.judul && d.arab; });
+}
+function labelKat(src){ return KATEGORI[src] || "Lainnya"; }
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function sorot(teks){
+  var aman = escapeHtml(teks);
+  var kata = query.split(/\s+/).filter(Boolean);
+  kata.forEach(function(k){
+    var pola = new RegExp("(" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    aman = aman.replace(pola, "<mark>$1</mark>");
+  });
+  return aman;
+}
+
+function tampilkan(idx, animasi){
+  if (!doaList.length) return;
+  current = ((idx % doaList.length) + doaList.length) % doaList.length;
+  var d = doaList[current];
+  el.chipKategori.textContent = labelKat(d.source);
+  el.counter.textContent = "Doa " + (current + 1) + " dari " + doaList.length;
+  el.judul.textContent = d.judul;
+  el.arab.textContent = d.arab;
+  if (d.latin) { el.latin.textContent = d.latin; el.latin.hidden = false; }
+  else { el.latin.textContent = ""; el.latin.hidden = true; }
+  el.arti.textContent = d.arti;
+  if (animasi !== false) {
+    el.cardBody.classList.remove("fade");
+    void el.cardBody.offsetWidth;
+    el.cardBody.classList.add("fade");
+  }
+  tandaiAktif();
+}
+function tandaiAktif(){
+  var items = el.grid.children;
+  for (var i = 0; i < items.length; i++) {
+    var aktif = Number(items[i].getAttribute("data-idx")) === current;
+    items[i].classList.toggle("active", aktif);
+    if (aktif) items[i].setAttribute("aria-current", "true");
+    else items[i].removeAttribute("aria-current");
+  }
+}
+function acak(){
+  if (doaList.length < 2) return;
+  var n;
+  do { n = Math.floor(Math.random() * doaList.length); } while (n === current);
+  tampilkan(n);
+}
+
+function cocok(d){
+  if (filterKat !== "semua" && d.source !== filterKat) return false;
+  if (!query) return true;
+  var hay = (d.judul + " " + d.arti + " " + labelKat(d.source)).toLowerCase();
+  return query.split(/\s+/).filter(Boolean).every(function(k){
+    return hay.indexOf(k) !== -1;
+  });
+}
+function renderGrid(){
+  var hasil = [];
+  doaList.forEach(function(d, i){ if (cocok(d)) hasil.push(i); });
+  el.grid.innerHTML = hasil.map(function(i){
+    var d = doaList[i];
+    return '<button type="button" class="item" data-idx="' + i + '">' +
+      '<span class="tag">' + escapeHtml(labelKat(d.source)) + '</span>' +
+      '<h3>' + sorot(d.judul) + '</h3>' +
+      '<p>' + sorot(d.arti) + '</p>' +
+      '<span class="now">Sedang ditampilkan di atas</span>' +
+    '</button>';
+  }).join("");
+  el.empty.classList.toggle("show", hasil.length === 0);
+  if (query || filterKat !== "semua") {
+    el.resultInfo.textContent = "Menampilkan " + hasil.length + " dari " + doaList.length + " doa";
+  } else {
+    el.resultInfo.textContent = "Menampilkan semua " + doaList.length + " doa";
+  }
+  tandaiAktif();
+}
+function renderFilters(){
+  var hitung = {};
+  doaList.forEach(function(d){ hitung[d.source] = (hitung[d.source] || 0) + 1; });
+  var urutan = ["quran","hadits","harian","ibadah","haji","pilihan","lainnya"]
+    .filter(function(k){ return hitung[k]; });
+  Object.keys(hitung).forEach(function(k){ if (urutan.indexOf(k) === -1) urutan.push(k); });
+  var html = '<button type="button" class="chipbtn' + (filterKat === "semua" ? " active" : "") +
+    '" data-kat="semua">Semua<span class="n">' + doaList.length + '</span></button>';
+  urutan.forEach(function(k){
+    html += '<button type="button" class="chipbtn' + (filterKat === k ? " active" : "") +
+      '" data-kat="' + k + '">' + escapeHtml(labelKat(k)) +
+      '<span class="n">' + hitung[k] + '</span></button>';
+  });
+  el.filters.innerHTML = html;
+}
+function muat(data, pertahankanJudul){
+  var judulLama = pertahankanJudul && doaList[current] ? doaList[current].judul : null;
+  doaList = normalisasi(data);
+  if (!doaList.length) return false;
+  el.totalDoa.textContent = doaList.length + " doa";
+  var idx = 0;
+  if (judulLama) {
+    var ketemu = doaList.findIndex(function(d){ return d.judul === judulLama; });
+    if (ketemu >= 0) idx = ketemu;
+  }
+  renderFilters();
+  renderGrid();
+  tampilkan(idx, false);
+  return true;
+}
+
+/* Mode auto ganti */
+function mulaiProgress(){
+  el.progress.classList.add("on");
+  if (progressAnim) progressAnim.cancel();
+  progressAnim = el.progressBar.animate(
+    [{ width: "0%" }, { width: "100%" }],
+    { duration: AUTO_MS, easing: "linear", fill: "forwards" }
+  );
+}
+function jadwalkanAuto(){
+  clearTimeout(autoTimer);
+  if (!autoOn) { el.progress.classList.remove("on"); if (progressAnim) progressAnim.cancel(); return; }
+  mulaiProgress();
+  autoTimer = setTimeout(function(){
+    if (!document.hidden) acak();
+    jadwalkanAuto();
+  }, AUTO_MS);
+}
+function setAuto(on){
+  autoOn = on;
+  el.autoBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  el.autoLabel.textContent = on ? "Auto ganti: Nyala" : "Auto ganti: Mati";
+  jadwalkanAuto();
+  toast(on ? "Mode auto nyala, doa berganti tiap 20 detik" : "Mode auto mati");
+}
+
+/* Toast dan salin */
+var toastTimer = null;
+function toast(pesan){
+  el.toast.textContent = pesan;
+  el.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.toast.classList.remove("show"); }, 2400);
+}
+function salin(){
+  var d = doaList[current];
+  if (!d) return;
+  var teks = d.judul + "\n\n" + d.arab +
+    (d.latin ? "\n\n" + d.latin : "") +
+    (d.arti ? "\n\nArtinya: " + d.arti : "");
+  function berhasil(){ toast("Doa tersalin, siap ditempel di mana saja"); }
+  function gagal(){ toast("Gagal menyalin, coba lagi ya"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(teks).then(berhasil, function(){ salinCadangan(teks, berhasil, gagal); });
+  } else {
+    salinCadangan(teks, berhasil, gagal);
+  }
+}
+function salinCadangan(teks, berhasil, gagal){
+  var ta = document.createElement("textarea");
+  ta.value = teks;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy") ? berhasil() : gagal(); }
+  catch (e) { gagal(); }
+  document.body.removeChild(ta);
+}
+
+/* Kejadian */
+el.acakBtn.addEventListener("click", function(){ acak(); jadwalkanAuto(); });
+el.nextBtn.addEventListener("click", function(){ tampilkan(current + 1); jadwalkanAuto(); });
+el.prevBtn.addEventListener("click", function(){ tampilkan(current - 1); jadwalkanAuto(); });
+el.salinBtn.addEventListener("click", salin);
+el.autoBtn.addEventListener("click", function(){ setAuto(!autoOn); });
+el.q.addEventListener("input", function(){
+  query = el.q.value.trim().toLowerCase();
+  el.clearBtn.classList.toggle("show", el.q.value.length > 0);
+  renderGrid();
+});
+el.clearBtn.addEventListener("click", function(){
+  el.q.value = "";
+  query = "";
+  el.clearBtn.classList.remove("show");
+  renderGrid();
+  el.q.focus();
+});
+el.filters.addEventListener("click", function(e){
+  var btn = e.target.closest(".chipbtn");
+  if (!btn) return;
+  filterKat = btn.getAttribute("data-kat");
+  renderFilters();
+  renderGrid();
+});
+el.grid.addEventListener("click", function(e){
+  var item = e.target.closest(".item");
+  if (!item) return;
+  tampilkan(Number(item.getAttribute("data-idx")));
+  jadwalkanAuto();
+  el.card.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* Muat data: tampilkan cadangan dulu, lalu perbarui dari API */
+muat(FALLBACK, false);
+acak();
+fetch("https://api.myquran.com/v2/doa/all")
+  .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+  .then(function(json){ if (json && json.data) muat(json.data, true); })
+  .catch(function(){ /* cadangan lokal tetap dipakai */ });
+
+/* Langit berbintang */
+(function(){
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d");
+  var kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bintang = [];
+  var meteor = null;
+  var W = 0, H = 0, dpr = 1;
+
+  function ukuran(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var jumlah = Math.min(220, Math.round(W * H / 9000));
+    bintang = [];
+    for (var i = 0; i < jumlah; i++) {
+      bintang.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.3,
+        fase: Math.random() * Math.PI * 2,
+        kecepatan: 0.4 + Math.random() * 1.1,
+        hangat: Math.random() < 0.18
+      });
+    }
+  }
+  function gambarBintang(t){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < bintang.length; i++) {
+      var b = bintang[i];
+      var a = kurangiGerak ? 0.75 : 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(b.fase + t * 0.001 * b.kecepatan));
+      ctx.globalAlpha = a;
+      ctx.fillStyle = b.hangat ? "#ffe3a6" : "#dbe4ff";
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function gambarMeteor(){
+    if (!meteor) return;
+    var grad = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14);
+    grad.addColorStop(0, "rgba(255,255,255,.95)");
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(meteor.x, meteor.y);
+    ctx.lineTo(meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14);
+    ctx.stroke();
+    meteor.x += meteor.vx;
+    meteor.y += meteor.vy;
+    if (meteor.x > W + 160 || meteor.y > H + 160) meteor = null;
+  }
+  function loop(t){
+    gambarBintang(t);
+    if (!meteor && Math.random() < 0.0022) {
+      meteor = {
+        x: Math.random() * W * 0.7,
+        y: Math.random() * H * 0.35,
+        vx: 7 + Math.random() * 4,
+        vy: 4 + Math.random() * 2.5
+      };
+    }
+    gambarMeteor();
+    requestAnimationFrame(loop);
+  }
+  ukuran();
+  if (kurangiGerak) {
+    gambarBintang(0);
+  } else {
+    requestAnimationFrame(loop);
+  }
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      ukuran();
+      if (kurangiGerak) gambarBintang(0);
+    }, 180);
+  });
+})();
+</script>
+</body>
+</html>
